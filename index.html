@@ -789,12 +789,13 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
   }
 
   /* Hero route arc: the plane is glued to the scroll. Progress p
-     is how far the page has scrolled through the hero: at p = 0
-     the plane sits at Guangzhou and only the faint track shows,
-     at p = 1 it rests at Kigali and the Kigali ring pulses.
-     updateArc runs inside the shared scroll handler below, and
-     hero height is read on every call so resizes stay correct.
-     With reduced motion the final state is shown, static. */
+     runs over the arc band's own trip to the top of the screen:
+     at p = 0 the plane sits at Guangzhou and only the faint track
+     shows, and it reaches Kigali while the band is still in view,
+     before the visitor scrolls past it. updateArc runs inside the
+     shared scroll handler below, and positions are read on every
+     call so resizes stay correct. With reduced motion the final
+     state is shown, static. */
   var arc = document.getElementById('routeArc');
   var arcPath = document.getElementById('arcPath');
   var plane = document.getElementById('planeG');
@@ -812,10 +813,10 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
     if (RM || !L) {
       if (L) placePlane(L, 1);
     } else {
-      var hero = arc.closest ? arc.closest('section') : null;
       updateArc = function () {
-        var heroH = hero ? hero.offsetHeight : 0;
-        var p = heroH > 0 ? Math.min(1, Math.max(0, window.scrollY / heroH)) : 0;
+        var docTop = arc.getBoundingClientRect().top + window.scrollY;
+        var denom = docTop + arc.offsetHeight - window.innerHeight * 0.3;
+        var p = denom > 40 ? Math.min(1, Math.max(0, window.scrollY / denom)) : 1;
         arcPath.style.strokeDashoffset = String(1 - p);
         placePlane(p * L, 1);
         arc.classList.toggle('arrived', p >= 0.999);
