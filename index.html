@@ -7,6 +7,7 @@
 <title>QOMEZA: China to Kigali, clear from start to finish</title>
 <meta name="description" content="KOMEZA LINE LTD moves goods from China to Rwanda for Rwandan traders. Air and sea freight, consolidation, customs clarity, live tracking, pickup in Kabeza, Kigali.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='253.292969%20360.289062%20363.664062%20363.664063'><path%20fill='%23140033'%20d='M%20556.199219%20723.953125%20L%20314.054688%20723.953125%20C%20280.496094%20723.953125%20253.292969%20696.75%20253.292969%20663.195312%20L%20253.292969%20421.046875%20C%20253.292969%20387.492188%20280.496094%20360.289062%20314.054688%20360.289062%20L%20556.199219%20360.289062%20C%20589.753906%20360.289062%20616.957031%20387.492188%20616.957031%20421.046875%20L%20616.957031%20663.195312%20C%20616.957031%20696.75%20589.753906%20723.953125%20556.199219%20723.953125'/><path%20fill='%2300FFFF'%20d='M%20517.40625%20443.339844%20L%20482.675781%20413.09375%20L%20398.425781%20399.9375%20L%20446.441406%20443.339844%20L%20352.597656%20443.339844%20L%20352.597656%20496.636719%20L%20446.441406%20496.636719%20L%20398.425781%20540.039062%20L%20482.675781%20526.882812%20L%20517.40625%20496.636719%20L%20518.285156%20495.871094%20L%20518.285156%20444.105469%20Z'/><path%20fill='%23FFFFFF'%20d='M%20423.277344%20587.605469%20L%20471.824219%20543.722656%20L%20387.574219%20556.878906%20L%20352.292969%20587.605469%20L%20351.964844%20587.890625%20L%20351.964844%20640.136719%20L%20352.292969%20640.421875%20L%20387.574219%20671.148438%20L%20471.824219%20684.304688%20L%20423.277344%20640.421875%20L%20517.65625%20640.421875%20L%20517.65625%20587.605469%20Z'/></svg>">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
   --indigo:#140033;
@@ -26,6 +27,7 @@
   --accent-hover:#5CFFFF;
   --nav-bg:rgba(20,0,51,.72);
   --nav-link:#E9E4FF;
+  --glow:rgba(0,255,255,.10);
 }
 @media (prefers-color-scheme: light){
   :root{
@@ -43,6 +45,7 @@
     --accent-hover:#4A7BE0;
     --nav-bg:rgba(244,241,254,.82);
     --nav-link:#55497E;
+    --glow:rgba(54,109,216,.12);
   }
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -169,10 +172,10 @@ h1.head .accent,h2.head .accent{color:var(--accent)}
 .est-cta:hover{background:var(--accent-hover)}
 
 /* Journey */
-.journey{max-width:620px;margin:52px auto 0;text-align:left}
+.journey{max-width:620px;margin:52px auto 0;text-align:left;position:relative;--p:1}
 .step{display:flex;gap:18px;position:relative;padding-bottom:32px}
 .step:last-child{padding-bottom:0}
-.step::before{content:"";position:absolute;left:16px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.step::before{display:none}
 .step:last-child::before{display:none}
 .step-dot{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;z-index:1}
 .step h3{font-size:1.14rem;font-weight:800;margin-bottom:5px;padding-top:5px;color:var(--ink)}
@@ -203,10 +206,85 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
 .foot-cols a:hover{color:var(--ink)}
 .foot-legal{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted2);line-height:1.7}
 
-/* Reveal on scroll */
+/* Scroll progress bar */
+.progress{position:fixed;top:48px;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none}
+
+/* Hero headline word reveal: masked words rise in on load. The hidden
+   start state only exists under .js with motion allowed, so the
+   headline is plain static text with no JS or reduced motion. */
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.13em;margin-bottom:-.13em}
+.wi{display:inline-block}
+@keyframes wordUp{to{transform:translateY(0)}}
 @media (prefers-reduced-motion: no-preference){
-  .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-  .rv.in{opacity:1;transform:none}
+  .js .wi{transform:translateY(115%);animation:wordUp .85s cubic-bezier(.16,.7,.24,1) forwards;animation-delay:calc(120ms + var(--i,0)*60ms)}
+}
+
+/* Hero route arc: Guangzhou to Kigali, the signature line */
+.route-arc{max-width:920px;margin:54px auto 0}
+.route-arc svg{display:block;width:100%;height:auto;overflow:visible}
+.arc-track{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;opacity:.14}
+.arc-path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;opacity:.9}
+.arc-dot{fill:var(--muted2)}
+.arc-dot.end{fill:var(--accent)}
+.kgl-ring{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
+.arc-label{fill:var(--muted);font-size:14px;font-weight:600;letter-spacing:.05em}
+.plane-halo{fill:var(--accent);opacity:.16}
+.plane-icon{fill:var(--accent)}
+@keyframes ringPulse{0%{transform:scale(.6);opacity:.55}70%{transform:scale(2.4);opacity:0}100%{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion: no-preference){
+  .js .arc-path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.1s ease .25s}
+  .js .route-arc.in .arc-path{stroke-dashoffset:0}
+  .route-arc.in .kgl-ring{animation:ringPulse 2.8s ease-out 1.4s infinite}
+}
+
+/* Dual clocks in the Next Flight tile */
+.fc-clocks{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.fc-clock{display:flex;flex-direction:column;gap:2px}
+.fc-clock-city{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.fc-clock-time{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* Journey: one rail that draws with scroll progress (--p, 0 to 1).
+   With no JS, --p stays 1 and the full line shows. */
+.journey::before{content:"";position:absolute;left:16px;top:17px;bottom:17px;width:2px;border-radius:2px;background:var(--line)}
+.journey::after{content:"";position:absolute;left:16px;top:17px;bottom:17px;width:2px;border-radius:2px;background:var(--accent);transform:scaleY(var(--p,1));transform-origin:top}
+@media (prefers-reduced-motion: no-preference){
+  .js .step-dot{background:var(--card);border:2px solid var(--line);color:var(--muted);transition:background .4s ease,color .4s ease,border-color .4s ease}
+  .js .step.on .step-dot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .js .step>div:last-child{opacity:.28;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+  .js .step.on>div:last-child{opacity:1;transform:none}
+}
+
+/* Service card spotlight (fine pointers, motion allowed) */
+.svc{position:relative;z-index:0}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference){
+  .svc::before{content:"";position:absolute;inset:-16px -18px;border-radius:22px;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),var(--glow),transparent 70%);opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:-1}
+  .svc:hover{translate:0 -1px}
+  .svc:hover::before{opacity:1}
+  .js .svc.rv{transition:opacity .5s ease,transform .5s ease,translate .3s ease;transition-delay:var(--d,0s)}
+}
+
+/* Pickup pin and copy button */
+.pin-wrap{display:flex;justify-content:center;margin-top:36px}
+.pin{width:34px;height:34px;display:block}
+.pin path{fill:var(--accent)}
+@keyframes pinBounce{0%{transform:translateY(-7px)}35%{transform:translateY(0)}60%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion: no-preference){
+  .pin.play{animation:pinBounce .85s ease-in-out 2}
+}
+.copy-btn{background:none;border:1px solid var(--line-accent);color:var(--accent);font:inherit;font-size:1rem;font-weight:600;border-radius:999px;padding:7px 18px;cursor:pointer;align-self:center}
+.copy-btn:hover{border-color:var(--accent)}
+
+/* Reveal on scroll: hidden start state only under .js with motion
+   allowed, so no-JS and reduced-motion visitors see everything. */
+@media (prefers-reduced-motion: no-preference){
+  .js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;transition-delay:var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none}
+  .svc-grid .rv:nth-child(2){--d:.05s}
+  .svc-grid .rv:nth-child(3){--d:.1s}
+  .svc-grid .rv:nth-child(4){--d:.15s}
+  .svc-grid .rv:nth-child(5){--d:.2s}
+  .svc-grid .rv:nth-child(6){--d:.25s}
+  .svc-grid .rv:nth-child(7){--d:.3s}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -214,6 +292,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
 </style>
 </head>
 <body>
+<div class="progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="nav-in">
@@ -233,11 +312,28 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
 <section class="tile">
   <div class="tile-in">
     <p class="kicker">Guangzhou to Kigali &#183; Air freight</p>
-    <h1 class="head">From any supplier in China,<br><span class="accent">to your hands in Kigali.</span></h1>
-    <p class="sub">QOMEZA ships your goods from China to Rwanda with clear prices, honest taxes, and tracking you can follow at every step. No hidden costs.</p>
-    <div class="links">
+    <h1 class="head" aria-label="From any supplier in China, to your hands in Kigali."><span class="w"><span class="wi" style="--i:0">From</span></span> <span class="w"><span class="wi" style="--i:1">any</span></span> <span class="w"><span class="wi" style="--i:2">supplier</span></span> <span class="w"><span class="wi" style="--i:3">in</span></span> <span class="w"><span class="wi" style="--i:4">China,</span></span><br><span class="accent"><span class="w"><span class="wi" style="--i:5">to</span></span> <span class="w"><span class="wi" style="--i:6">your</span></span> <span class="w"><span class="wi" style="--i:7">hands</span></span> <span class="w"><span class="wi" style="--i:8">in</span></span> <span class="w"><span class="wi" style="--i:9">Kigali.</span></span></span></h1>
+    <p class="sub rv" style="--d:.5s">QOMEZA ships your goods from China to Rwanda with clear prices, honest taxes, and tracking you can follow at every step. No hidden costs.</p>
+    <div class="links rv" style="--d:.65s">
       <a class="lnk" href="#prices">Estimate my price</a>
       <a class="lnk" href="https://wa.me/250784880996">Chat on WhatsApp</a>
+    </div>
+    <div class="route-arc" id="routeArc" aria-hidden="true">
+      <svg viewBox="0 0 1000 132" focusable="false">
+        <path class="arc-track" d="M 60 92 Q 500 -18 940 92" pathLength="1"/>
+        <path class="arc-path" id="arcPath" d="M 60 92 Q 500 -18 940 92" pathLength="1"/>
+        <circle class="arc-dot" cx="60" cy="92" r="4.5"/>
+        <circle class="kgl-ring" cx="940" cy="92" r="6"/>
+        <circle class="arc-dot end" cx="940" cy="92" r="4.5"/>
+        <text class="arc-label" x="60" y="122" text-anchor="middle">Guangzhou</text>
+        <text class="arc-label" x="940" y="122" text-anchor="middle">Kigali</text>
+        <g id="planeG" opacity="0">
+          <circle class="plane-halo" r="9"/>
+          <g transform="translate(-11,-11) scale(0.92)">
+            <path class="plane-icon" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/>
+          </g>
+        </g>
+      </svg>
     </div>
     <div class="phone rv" aria-hidden="true">
       <div class="phone-screen">
@@ -272,21 +368,25 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
 
 <section class="tile alt">
   <div class="tile-in">
-    <div class="fc-disc"><svg viewBox="346 392 180 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill='#00FFFF' d='M 517.40625 443.339844 L 482.675781 413.09375 L 398.425781 399.9375 L 446.441406 443.339844 L 352.597656 443.339844 L 352.597656 496.636719 L 446.441406 496.636719 L 398.425781 540.039062 L 482.675781 526.882812 L 517.40625 496.636719 L 518.285156 495.871094 L 518.285156 444.105469 Z'/><path fill='#FFFFFF' d='M 423.277344 587.605469 L 471.824219 543.722656 L 387.574219 556.878906 L 352.292969 587.605469 L 351.964844 587.890625 L 351.964844 640.136719 L 352.292969 640.421875 L 387.574219 671.148438 L 471.824219 684.304688 L 423.277344 640.421875 L 517.65625 640.421875 L 517.65625 587.605469 Z'/></svg></div>
+    <div class="fc-disc rv"><svg viewBox="346 392 180 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill='#00FFFF' d='M 517.40625 443.339844 L 482.675781 413.09375 L 398.425781 399.9375 L 446.441406 443.339844 L 352.597656 443.339844 L 352.597656 496.636719 L 446.441406 496.636719 L 398.425781 540.039062 L 482.675781 526.882812 L 517.40625 496.636719 L 518.285156 495.871094 L 518.285156 444.105469 Z'/><path fill='#FFFFFF' d='M 423.277344 587.605469 L 471.824219 543.722656 L 387.574219 556.878906 L 352.292969 587.605469 L 351.964844 587.890625 L 351.964844 640.136719 L 352.292969 640.421875 L 387.574219 671.148438 L 471.824219 684.304688 L 423.277344 640.421875 L 517.65625 640.421875 L 517.65625 587.605469 Z'/></svg></div>
     <p class="kicker">Next flight</p>
-    <h2 class="head">Wednesday and Saturday.</h2>
+    <h2 class="head rv" style="--d:.05s">Wednesday and Saturday.</h2>
     <p class="fc-flight-line" id="fcFlight">Wednesday and Saturday flights</p>
     <p class="fc-label">Booking cutoff in</p>
     <p class="fc-count" id="fcCount">--</p>
     <p class="fc-cap" id="fcCap">Booking cutoff 6:00 PM China time, the day before each flight.</p>
+    <div class="fc-clocks rv" style="--d:.1s" aria-label="Current time in Guangzhou and Kigali">
+      <div class="fc-clock"><span class="fc-clock-city">Guangzhou</span><span class="fc-clock-time" id="clockGZ">--:--:--</span></div>
+      <div class="fc-clock"><span class="fc-clock-city">Kigali</span><span class="fc-clock-time" id="clockKGL">--:--:--</span></div>
+    </div>
   </div>
 </section>
 
 <section class="tile" id="prices">
   <div class="tile-in">
     <p class="kicker">Prices</p>
-    <h2 class="head">Know the price. Before you pay.</h2>
-    <p class="sub">Work it out the same way the QOMEZA app does: freight, duty and VAT, each on its own line.</p>
+    <h2 class="head rv">Know the price. Before you pay.</h2>
+    <p class="sub rv" style="--d:.08s">Work it out the same way the QOMEZA app does: freight, duty and VAT, each on its own line.</p>
     <div class="est rv">
       <p class="est-label">What kind of goods is it?</p>
       <div class="goods-row" role="group" aria-label="Kind of goods">
@@ -338,38 +438,38 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
 <section class="tile alt" id="how">
   <div class="tile-in">
     <p class="kicker">How it works</p>
-    <h2 class="head">Five steps. No surprises.</h2>
-    <p class="sub">Five steps, and you only pay once the real weight of your cargo is known.</p>
+    <h2 class="head rv">Five steps. No surprises.</h2>
+    <p class="sub rv" style="--d:.08s">Five steps, and you only pay once the real weight of your cargo is known.</p>
     <div class="journey">
-      <div class="step rv">
+      <div class="step">
         <div class="step-dot">1</div>
         <div>
           <h3>Declare your shipment</h3>
           <p>Tell us what is coming in the QOMEZA app: your supplier's details and the goods you bought.</p>
         </div>
       </div>
-      <div class="step rv">
+      <div class="step">
         <div class="step-dot">2</div>
         <div>
           <h3>We receive and weigh</h3>
           <p>Your goods arrive at our Guangzhou warehouse, where every box is scanned, measured, and weighed.</p>
         </div>
       </div>
-      <div class="step rv">
+      <div class="step">
         <div class="step-dot">3</div>
         <div>
           <h3>See the final price and pay</h3>
           <p>The final price comes from the final chargeable weight. Pay easily with MTN MoMo.</p>
         </div>
       </div>
-      <div class="step rv">
+      <div class="step">
         <div class="step-dot">4</div>
         <div>
           <h3>Your cargo flies to Kigali</h3>
           <p>Once paid, your shipment travels to Kigali, and you track it the whole way in the app.</p>
         </div>
       </div>
-      <div class="step rv">
+      <div class="step">
         <div class="step-dot">5</div>
         <div>
           <h3>Collect in Kabeza</h3>
@@ -383,8 +483,8 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
 <section class="tile" id="services">
   <div class="tile-in">
     <p class="kicker">What we do</p>
-    <h2 class="head">One service, done properly.</h2>
-    <p class="sub">One service, done properly: your cargo from a supplier in China to your hands in Kigali.</p>
+    <h2 class="head rv">One service, done properly.</h2>
+    <p class="sub rv" style="--d:.08s">One service, done properly: your cargo from a supplier in China to your hands in Kigali.</p>
     <div class="svc-grid">
       <div class="svc rv">
         <span class="tag">Main service</span>
@@ -422,12 +522,14 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
 <section class="tile alt" id="pickup">
   <div class="tile-in">
     <p class="kicker">Pickup</p>
-    <h2 class="head">Kabeza Pickup Store.</h2>
-    <p class="sub">All QOMEZA cargo is collected at one place in Kigali.</p>
-    <p class="pickup-addr">KK 229 A1 St, Gate 6, Kabeza, Kigali, Rwanda</p>
-    <p class="pickup-lines">Open every day, 7:00 AM to 5:00 PM.<br>Please bring your national ID or passport when you collect.</p>
+    <h2 class="head rv">Kabeza Pickup Store.</h2>
+    <p class="sub rv" style="--d:.08s">All QOMEZA cargo is collected at one place in Kigali.</p>
+    <div class="pin-wrap"><svg class="pin" id="pickupPin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.8a6.9 6.9 0 0 0-6.9 6.9c0 5 6.9 13.5 6.9 13.5s6.9-8.5 6.9-13.5A6.9 6.9 0 0 0 12 1.8zm0 9.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></div>
+    <p class="pickup-addr rv" style="--d:.08s">KK 229 A1 St, Gate 6, Kabeza, Kigali, Rwanda</p>
+    <p class="pickup-lines rv" style="--d:.14s">Open every day, 7:00 AM to 5:00 PM.<br>Please bring your national ID or passport when you collect.</p>
     <div class="links">
       <a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=KK+229+St+Kabeza+Kigali">Open in Maps</a>
+      <button type="button" class="copy-btn" id="copyAddr">Copy address</button>
     </div>
   </div>
 </section>
@@ -435,10 +537,10 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
 <section class="tile" id="contact">
   <div class="tile-in">
     <p class="kicker">Contact</p>
-    <h2 class="head">Talk to us.</h2>
-    <p class="sub">Questions about a shipment, or shipping with QOMEZA for the first time?</p>
-    <p class="about-p" id="about">KOMEZA LINE LTD is a Rwanda-registered logistics company moving goods from China to Rwanda for Rwandan traders. Our customers buy from suppliers across China; we receive their cargo in Guangzhou, fly it to Kigali, and hand it over at our Kabeza pickup store. Our founding promise is simple: <strong>clear prices, honest taxes, tracked cargo, and no hidden costs.</strong> You see the final price before you pay, you pay after your cargo is weighed, and you can follow every step in between.</p>
-    <div class="links">
+    <h2 class="head rv">Talk to us.</h2>
+    <p class="sub rv" style="--d:.08s">Questions about a shipment, or shipping with QOMEZA for the first time?</p>
+    <p class="about-p rv" style="--d:.12s" id="about">KOMEZA LINE LTD is a Rwanda-registered logistics company moving goods from China to Rwanda for Rwandan traders. Our customers buy from suppliers across China; we receive their cargo in Guangzhou, fly it to Kigali, and hand it over at our Kabeza pickup store. Our founding promise is simple: <strong>clear prices, honest taxes, tracked cargo, and no hidden costs.</strong> You see the final price before you pay, you pay after your cargo is weighed, and you can follow every step in between.</p>
+    <div class="links rv" style="--d:.18s">
       <a class="lnk" href="https://wa.me/250784880996">WhatsApp +250 784 880 996</a>
       <a class="lnk" href="mailto:hello@komezaline.com">hello@komezaline.com</a>
       <a class="lnk" href="mailto:support@komezaline.com">support@komezaline.com</a>
@@ -522,9 +624,18 @@ function fmtCountdown(ms) {
   var countEl = document.getElementById('fcCount');
   var capEl = document.getElementById('fcCap');
   if (!flightEl || !countEl) return;
+  var gzEl = document.getElementById('clockGZ');
+  var kgEl = document.getElementById('clockKGL');
+  var gzFmt = null, kgFmt = null;
+  try {
+    gzFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+    kgFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Kigali', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+  } catch (e) { gzFmt = null; kgFmt = null; }
   var target = null;
   function render() {
     var now = new Date();
+    if (gzEl && gzFmt) gzEl.textContent = gzFmt.format(now);
+    if (kgEl && kgFmt) kgEl.textContent = kgFmt.format(now);
     if (!target || target.when <= now.getTime()) target = nextCutoff(now);
     if (!target) return;
     flightEl.textContent = target.flightDay + ' flight';
@@ -574,10 +685,34 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
     f.textContent = 'Final price is set after our warehouse weighs your cargo.';
     return f;
   }
+  var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var dispTotal = null, tweenId = 0;
+  function setTotal(span, target) {
+    var my = ++tweenId;
+    if (dispTotal === null || dispTotal === target || RM) {
+      dispTotal = target;
+      span.textContent = fmtUSD(target) + ' = ' + fmtNum(target * 1450) + ' RWF';
+      return;
+    }
+    var from = dispTotal, t0 = null;
+    function tick(ts) {
+      if (my !== tweenId) return;
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / 350);
+      var e = 1 - Math.pow(1 - k, 3);
+      var cur = Math.round(from + (target - from) * e);
+      dispTotal = cur;
+      span.textContent = fmtUSD(cur) + ' = ' + fmtNum(cur * 1450) + ' RWF';
+      if (k < 1) requestAnimationFrame(tick);
+      else dispTotal = target;
+    }
+    requestAnimationFrame(tick);
+  }
   function render() {
     var w = val('estWeight'), v = val('estValue');
     body.innerHTML = '';
     if (!(w > 0) && !hasDims()) {
+      dispTotal = null; tweenId++;
       var t = document.createElement('p');
       t.className = 'est-empty-title';
       t.textContent = 'Add weight or box size to see your estimate';
@@ -600,7 +735,7 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
     var tot = document.createElement('div');
     tot.className = 'est-total';
     tot.innerHTML = 'Total: <span></span>';
-    tot.querySelector('span').textContent = fmtUSD(r.total) + ' = ' + fmtNum(r.rwf) + ' RWF';
+    setTotal(tot.querySelector('span'), r.total);
     body.appendChild(tot);
     body.appendChild(fineLine());
   }
@@ -632,19 +767,176 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
   render();
 })();
 
-/* Fade-up reveal on scroll */
+/* Site dynamics: scroll reveals, the hero route arc and plane, the
+   scroll progress bar, the journey line, the service spotlight, the
+   pickup pin and the copy address button. Motion is transform and
+   opacity only, and with no JS or reduced motion the page is fully
+   visible and static. */
 (function () {
-  var els = document.querySelectorAll('.rv');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(function (el) { el.classList.add('in'); });
-    return;
+  var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* One reveal system for every .rv element */
+  var rvEls = document.querySelectorAll('.rv');
+  if (!hasIO) {
+    rvEls.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.25 });
+    rvEls.forEach(function (el) { io.observe(el); });
   }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+
+  /* Hero route arc: the line draws itself, then a plane flies the
+     route, rests at Kigali, fades, and flies again. The loop only
+     advances while the hero is on screen and the tab is visible. */
+  var arc = document.getElementById('routeArc');
+  var arcPath = document.getElementById('arcPath');
+  var plane = document.getElementById('planeG');
+  if (arc && arcPath && plane) {
+    var L = 0;
+    try { L = arcPath.getTotalLength(); } catch (e) { L = 0; }
+    function placePlane(len, op) {
+      var p1 = arcPath.getPointAtLength(len);
+      var p2 = arcPath.getPointAtLength(Math.min(L, len + 1.5));
+      var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
+      plane.setAttribute('transform', 'translate(' + p1.x + ' ' + p1.y + ') rotate(' + ang + ')');
+      plane.setAttribute('opacity', op);
+    }
+    if (RM || !L) {
+      if (L) placePlane(L, 1);
+    } else {
+      var arcVisible = false, started = false;
+      var acc = -900, lastT = 0;
+      var TRAVEL = 4200, REST = 9000, FADE = 600, CYCLE = TRAVEL + REST + FADE;
+      function easeInOut(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+      function frame(t) {
+        var dt = Math.min(50, t - lastT);
+        if (arcVisible && !document.hidden) acc += dt;
+        lastT = t;
+        if (acc < 0) {
+          placePlane(0, 0);
+        } else {
+          var ct = acc % CYCLE, len, op;
+          if (ct < TRAVEL) { len = L * easeInOut(ct / TRAVEL); op = Math.min(1, ct / 300); }
+          else if (ct < TRAVEL + REST) { len = L; op = 1; }
+          else { len = L; op = Math.max(0, 1 - (ct - TRAVEL - REST) / FADE); }
+          placePlane(len, op);
+        }
+        requestAnimationFrame(frame);
+      }
+      function startPlane() {
+        if (started) return;
+        started = true;
+        lastT = performance.now();
+        requestAnimationFrame(frame);
+      }
+      if (hasIO) {
+        var arcIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            arcVisible = e.isIntersecting;
+            if (e.isIntersecting) { arc.classList.add('in'); startPlane(); }
+          });
+        }, { threshold: 0.3 });
+        arcIO.observe(arc);
+      } else {
+        arc.classList.add('in');
+        arcVisible = true;
+        startPlane();
+      }
+    }
+  }
+
+  /* Scroll progress bar and the journey line share one
+     rAF-throttled scroll handler */
+  var bar = document.getElementById('scrollProgress');
+  var journey = document.querySelector('.journey');
+  var steps = journey ? journey.querySelectorAll('.step') : [];
+  var ticking = false;
+  function updateScroll() {
+    ticking = false;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
+    if (journey && !RM) {
+      var r = journey.getBoundingClientRect();
+      var denom = r.height - 34;
+      var p = denom > 0 ? (window.innerHeight * 0.62 - r.top - 17) / denom : 1;
+      p = Math.min(1, Math.max(0, p));
+      journey.style.setProperty('--p', p.toFixed(4));
+      var denomOff = journey.offsetHeight - 34;
+      if (denomOff > 0) {
+        steps.forEach(function (st) {
+          st.classList.toggle('on', p >= (st.offsetTop / denomOff) - 0.02);
+        });
+      }
+    }
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  if (RM && journey) {
+    journey.style.setProperty('--p', 1);
+    steps.forEach(function (st) { st.classList.add('on'); });
+  }
+  updateScroll();
+
+  /* Service card spotlight: a soft glow follows the pointer */
+  if (!RM && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.svc').forEach(function (card) {
+      var raf = null, ev = null;
+      card.addEventListener('pointermove', function (e) {
+        ev = e;
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = null;
+          if (!ev) return;
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--x', (ev.clientX - r.left) + 'px');
+          card.style.setProperty('--y', (ev.clientY - r.top) + 'px');
+        });
+      });
     });
-  }, { threshold: 0.12 });
-  els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Pickup pin: bounces twice when it first scrolls into view */
+  var pin = document.getElementById('pickupPin');
+  if (pin && !RM) {
+    if (hasIO) {
+      var pinIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { pin.classList.add('play'); pinIO.unobserve(pin); }
+        });
+      }, { threshold: 0.6 });
+      pinIO.observe(pin);
+    } else {
+      pin.classList.add('play');
+    }
+  }
+
+  /* Copy the pickup address */
+  var copyBtn = document.getElementById('copyAddr');
+  if (copyBtn) {
+    var origLabel = copyBtn.textContent;
+    var resetTimer = null;
+    function swapLabel(txt) {
+      copyBtn.textContent = txt;
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () { copyBtn.textContent = origLabel; }, 2000);
+    }
+    copyBtn.addEventListener('click', function () {
+      var addr = 'Kabeza Pickup Store, KK 229 A1 St, Gate 6, Kigali';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function () { swapLabel('Copied'); }, function () { swapLabel('KK 229 A1 St, Gate 6'); });
+      } else {
+        swapLabel('KK 229 A1 St, Gate 6');
+      }
+    });
+  }
 })();
 </script>
 </body>
