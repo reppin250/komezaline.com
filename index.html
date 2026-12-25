@@ -269,7 +269,6 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
 .arc-dot.end{fill:var(--accent)}
 .kgl-ring{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
 .arc-label{fill:var(--muted);font-size:14px;font-weight:600;letter-spacing:.05em}
-.plane-halo{fill:var(--accent);opacity:.16}
 .plane-icon{fill:var(--accent)}
 @keyframes ringPulse{0%{transform:scale(.6);opacity:.55}70%{transform:scale(2.4);opacity:0}100%{transform:scale(2.4);opacity:0}}
 @media (prefers-reduced-motion: no-preference){
@@ -289,14 +288,6 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
   .js .step.on>div:last-child{opacity:1;transform:none}
 }
 
-/* Service card spotlight (fine pointers, motion allowed) */
-.svc{position:relative;z-index:0}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference){
-  .svc::before{content:"";position:absolute;inset:-16px -18px;border-radius:22px;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),var(--glow),transparent 70%);opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:-1}
-  .svc:hover{translate:0 -1px}
-  .svc:hover::before{opacity:1}
-  .js .svc.rv{transition:opacity .5s ease,transform .5s ease,translate .3s ease;transition-delay:var(--d,0s)}
-}
 
 /* Pickup pin and copy button */
 .pin-wrap{display:flex;justify-content:center;margin-top:36px}
@@ -326,95 +317,27 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
 }
 
 /* ============================================================
-   CINEMATIC OVERHAUL: "The route is the show."
-   Atmosphere, a full-viewport hero scene, an outlined ticker,
-   numbered chapters, a sticky tracking scene, a finale panel
-   and a giant footer wordmark. Brand tokens only. Motion is
-   transform and opacity; reduced motion collapses everything
-   to final states.
+   Correction pass: flat and minimal. The cinematic decoration
+   came off (aurora, grain, ticker, giant numerals, showcase
+   glow frames, footer giant wordmark, finale watermark).
+   What remains: flat grounds in both themes, the story, the
+   living components, and one brand moment in the hero, the
+   arc's Royal to Cyan gradient stroke.
    ============================================================ */
-:root{
-  --frame-bg:#140033;
-  --num-stroke:rgba(0,255,255,.26);
-  --tick-stroke:rgba(207,198,242,.48);
-  --ico-ink:#00FFFF;
-}
-@media (prefers-color-scheme: light){
-  :root{
-    --frame-bg:#F4F1FE;
-    --num-stroke:rgba(54,109,216,.30);
-    --tick-stroke:rgba(20,0,51,.42);
-    --ico-ink:#FFFFFF;
-  }
-}
+
+/* The finale panel is full-bleed; keep the page from
+   scrolling sideways because of it */
 body{overflow-x:clip}
 
-/* Atmosphere: fixed aurora glows + film grain over the page */
-.atmos{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-.atmos .layer{position:absolute;inset:0;will-change:transform}
-.atmos .layer-a{transform:translate3d(0,calc(var(--sh,0) * -1px),0)}
-.atmos .layer-b{transform:translate3d(0,calc(var(--sh,0) * -.45px),0)}
-.blob{position:absolute;border-radius:50%;pointer-events:none}
-.b1{width:58vmax;height:58vmax;left:-14vmax;top:-20vmax;background:radial-gradient(circle at 50% 50%,rgba(54,109,216,.50),rgba(54,109,216,0) 65%)}
-.b2{width:42vmax;height:42vmax;right:-10vmax;top:16vh;background:radial-gradient(circle at 50% 50%,rgba(0,255,255,.15),rgba(0,255,255,0) 65%)}
-.b3{width:64vmax;height:64vmax;left:20vw;bottom:-34vmax;background:radial-gradient(circle at 50% 50%,rgba(20,0,51,.38),rgba(20,0,51,0) 65%)}
-@media (prefers-color-scheme: light){
-  .b1{background:radial-gradient(circle at 50% 50%,rgba(54,109,216,.34),rgba(54,109,216,0) 65%)}
-  .b2{background:radial-gradient(circle at 50% 50%,rgba(0,255,255,.28),rgba(0,255,255,0) 65%)}
-  .b3{background:radial-gradient(circle at 50% 50%,rgba(20,0,51,.16),rgba(20,0,51,0) 65%)}
-}
-@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(6vmax,4vmax) scale(1.12)}}
-@keyframes drift2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-5vmax,6vmax) scale(.96)}}
-@keyframes drift3{from{transform:translate(0,0) scale(1)}to{transform:translate(-4vmax,-5vmax) scale(1.1)}}
-@media (prefers-reduced-motion: no-preference){
-  .b1{animation:drift1 74s ease-in-out infinite alternate}
-  .b2{animation:drift2 88s ease-in-out infinite alternate}
-  .b3{animation:drift3 96s ease-in-out infinite alternate}
-}
-.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;background-size:160px 160px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
-@media (prefers-color-scheme: light){.grain{opacity:.035}}
-
-/* Hero as a scene: full viewport, display type, the arc is the show */
-.hero{min-height:calc(100svh - 48px);display:flex;align-items:center;padding-top:56px;padding-bottom:84px}
-.hero .tile-in{width:100%}
-.hero h1.head{font-size:clamp(3.1rem,8.6vw,6.05rem);line-height:.99;letter-spacing:-.03em;margin:22px 0 24px}
-.hero .sub{font-size:clamp(1.12rem,2vw,1.38rem)}
-.hero .route-arc{max-width:1140px;margin-top:64px}
-.arc-path{stroke:var(--accent);stroke:url(#arcGrad);stroke-width:2.8;filter:drop-shadow(0 0 9px rgba(0,255,255,.35))}
+/* Hero arc: Royal to Cyan gradient stroke */
+.arc-path{stroke:url(#arcGrad)}
 .gs-a{stop-color:#366DD8}
 .gs-b{stop-color:#00FFFF}
 .gs-c{stop-color:#00FFFF}
 @media (prefers-color-scheme: light){
-  .arc-path{filter:drop-shadow(0 0 9px rgba(54,109,216,.35))}
   .gs-b{stop-color:#366DD8}
 }
-.plane-halo{opacity:.2}
-.plane-icon{filter:drop-shadow(0 0 5px rgba(0,255,255,.85))}
-.scroll-cue{width:2px;height:52px;margin:58px auto 0;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
-@keyframes cueDrop{0%{transform:translateY(-110%)}62%,100%{transform:translateY(280%)}}
-@media (prefers-reduced-motion: no-preference){
-  .scroll-cue::after{content:"";position:absolute;left:0;top:0;width:100%;height:38%;background:var(--accent);border-radius:2px;animation:cueDrop 2.2s ease-in-out infinite}
-}
 
-/* Ticker: huge outlined display text, slow seamless marquee */
-.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;background:var(--bg)}
-.ticker-track{display:flex;width:max-content;will-change:transform;animation:tickMove 48s linear infinite}
-.ticker-set{white-space:nowrap;font-size:clamp(2.6rem,7.5vw,5.6rem);font-weight:800;letter-spacing:-.01em;line-height:1.05;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px var(--tick-stroke);padding-right:.45em}
-.ticker-set b{color:var(--accent);-webkit-text-stroke:0}
-.ticker-set i{font-style:normal;color:var(--accent);-webkit-text-stroke:0;opacity:.75}
-@keyframes tickMove{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.ticker-track{animation:none}}
-
-/* Chapters: giant outlined numerals, air, alternating rhythm */
-.beat{position:relative;margin-top:clamp(110px,20vh,180px)}
-.beat:first-child{margin-top:64px}
-.beat>*:not(.beat-num):not(.finale-z){position:relative;z-index:1}
-.beat-num{position:absolute;top:-.38em;left:-8px;font-size:clamp(6.5rem,16vw,12rem);font-weight:800;line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:2px var(--num-stroke);opacity:.55;pointer-events:none;z-index:0}
-.beat:nth-child(even) .beat-num{left:auto;right:-8px}
-@media(min-width:900px){
-  .beat:nth-child(odd){padding-right:64px}
-  .beat:nth-child(even){padding-left:64px}
-}
 /* Chapter headline word reveal (JS splits words, IO adds .in) */
 .cw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
 .cwi{display:inline-block}
@@ -423,20 +346,8 @@ body{overflow-x:clip}
   .js .beat-head h3.in .cwi{transform:translateY(0)}
 }
 
-/* Showcase frames for the estimator and the flight card */
-.showcase{position:relative;border-radius:26px;box-shadow:0 34px 90px rgba(5,0,20,.5),0 4px 18px rgba(5,0,20,.35)}
-.showcase::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(135deg,var(--accent),transparent 42%,transparent 58%,var(--royal));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:3}
-.showcase::after{content:"";position:absolute;left:8%;right:8%;top:-52px;height:170px;background:radial-gradient(closest-side,var(--glow),transparent);z-index:-1;pointer-events:none}
-.est.showcase{background:var(--frame-bg);padding:30px 30px 34px}
-.beat .est.showcase{margin-top:38px}
-.flight-chip.showcase{padding:22px 26px 22px 22px}
-@media (prefers-color-scheme: light){
-  .showcase{box-shadow:0 30px 70px rgba(20,0,51,.16),0 4px 16px rgba(20,0,51,.10)}
-}
-@media(max-width:560px){.est.showcase{padding:22px 18px 26px}}
-
 /* Step 4 sticky tracking scene (tall, wide screens; motion allowed) */
-.journey-rider{position:absolute;left:17px;top:calc(17px + (100% - 34px) * var(--p,1));transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--card);border:1.5px solid var(--accent);display:grid;place-items:center;z-index:2;box-shadow:0 0 16px var(--glow);pointer-events:none}
+.journey-rider{position:absolute;left:17px;top:calc(17px + (100% - 34px) * var(--p,1));transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--card);border:1.5px solid var(--accent);display:grid;place-items:center;z-index:2;pointer-events:none}
 .journey-rider svg{width:auto;height:18px;display:block}
 @media (prefers-color-scheme: light){
   .journey-rider svg path:nth-of-type(1){fill:#140033}
@@ -450,21 +361,16 @@ body{overflow-x:clip}
   .scene .step:last-child{padding-bottom:0}
 }
 
-/* Services: gradient icon discs, larger titles, top glow line */
-.svc{border-top:1px solid var(--line);padding-top:24px;transition:border-color .35s ease}
-.svc:hover{border-top-color:var(--accent)}
-.svc h3{font-size:1.55rem}
-.svc-ico{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--royal),var(--indigo));color:var(--ico-ink);margin-bottom:16px;box-shadow:0 10px 24px rgba(20,0,51,.35)}
+/* Services: flat icon discs, solid surface, 1px border, accent glyph */
+.svc-ico{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--accent);margin-bottom:16px}
 .svc-ico svg{width:26px;height:26px}
 
-/* Finale: step 5 as a full-bleed indigo panel with a giant Z watermark */
-.finale{width:100vw;max-width:100vw;position:relative;left:50%;transform:translateX(-50%);background:var(--indigo);overflow:hidden;border-radius:0;padding:96px 22px;margin-top:clamp(110px,20vh,180px)}
+/* Finale: step 5 as a full-bleed indigo panel, flat, no watermark */
+.finale{width:100vw;max-width:100vw;position:relative;left:50%;transform:translateX(-50%);background:var(--indigo);overflow:hidden;border-radius:0;padding:96px 22px}
 @supports not (overflow:clip){
   .finale{width:100%;max-width:100%;left:0;transform:none;border-radius:28px}
 }
 .finale-in{max-width:760px;margin:0 auto;position:relative;z-index:1}
-.finale-z{position:absolute;right:-24px;top:50%;transform:translateY(-50%);height:440px;width:auto;opacity:.08;pointer-events:none;z-index:0}
-.finale .beat-num{-webkit-text-stroke-color:rgba(0,255,255,.26)}
 .finale .beat-disc{background:#00FFFF;color:#140033}
 .finale .beat-kicker{color:#00FFFF}
 .finale h3{color:#FFFFFF}
@@ -475,16 +381,6 @@ body{overflow-x:clip}
 .finale .lnk{color:#00FFFF;background-image:linear-gradient(#00FFFF,#00FFFF)}
 .finale .copy-btn{color:#00FFFF;border-color:rgba(0,255,255,.45)}
 .finale .copy-btn:hover{border-color:#00FFFF}
-
-/* Footer: giant wordmark cropped by the footer edge */
-footer{overflow:hidden;padding-bottom:0}
-.foot-giant{max-width:1180px;margin:38px auto 0;padding:0 22px;transform:translateY(30%)}
-.foot-giant svg{width:100%;height:auto;display:block}
-.foot-giant svg path:nth-of-type(1),.foot-giant svg path:nth-of-type(2),.foot-giant svg path:nth-of-type(3),.foot-giant svg path:nth-of-type(4),.foot-giant svg path:nth-of-type(11),.foot-giant svg path:nth-of-type(12),.foot-giant svg path:nth-of-type(13){fill:var(--logo-ink)}
-.foot-giant svg path:nth-of-type(7){fill:var(--logo-z-top)}
-.foot-giant svg path:nth-of-type(8),.foot-giant svg path:nth-of-type(9){fill:var(--logo-z-bot-sliver)}
-.foot-giant svg path:nth-of-type(10){fill:var(--logo-z-bot)}
-.foot-giant svg path:nth-of-type(14),.foot-giant svg path:nth-of-type(15),.foot-giant svg path:nth-of-type(16),.foot-giant svg path:nth-of-type(17){fill:var(--logo-line)}
 
 /* Micro-craft: selection, scrollbar, focus rings, kicker rules,
    link underline sweeps */
@@ -502,7 +398,6 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
 </style>
 </head>
 <body>
-<div class="atmos" aria-hidden="true"><div class="layer layer-a"><span class="blob b1"></span><span class="blob b2"></span></div><div class="layer layer-b"><span class="blob b3"></span></div></div><div class="grain" aria-hidden="true"></div>
 <div class="progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="nav">
@@ -519,7 +414,7 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
 </header>
 
 <main>
-<section class="tile hero">
+<section class="tile">
   <div class="tile-in">
     <p class="kicker">Guangzhou to Kigali &#183; Air freight</p>
     <h1 class="head" aria-label="From any supplier in China, to your hands in Kigali."><span class="w"><span class="wi" style="--i:0">From</span></span> <span class="w"><span class="wi" style="--i:1">any</span></span> <span class="w"><span class="wi" style="--i:2">supplier</span></span> <span class="w"><span class="wi" style="--i:3">in</span></span> <span class="w"><span class="wi" style="--i:4">China,</span></span><br><span class="accent"><span class="w"><span class="wi" style="--i:5">to</span></span> <span class="w"><span class="wi" style="--i:6">your</span></span> <span class="w"><span class="wi" style="--i:7">hands</span></span> <span class="w"><span class="wi" style="--i:8">in</span></span> <span class="w"><span class="wi" style="--i:9">Kigali.</span></span></span></h1>
@@ -538,25 +433,22 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
         <text class="arc-label" x="60" y="122" text-anchor="middle">Guangzhou</text>
         <text class="arc-label" x="940" y="122" text-anchor="middle">Kigali</text>
         <g id="planeG" opacity="0">
-          <circle class="plane-halo" r="13"/>
           <g transform="translate(-11,-11) scale(1.3)">
             <path class="plane-icon" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/>
           </g>
         </g>
       </svg>
     </div>
-    <div class="scroll-cue" aria-hidden="true"></div>
   </div></section>
 
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="ticker-set">GUANGZHOU TO KIGALI <i>&#183;</i> <b>CLEAR PRICES</b> <i>&#183;</i> HONEST TAXES <i>&#183;</i> <b>TRACKED CARGO</b> <i>&#183;</i> NO HIDDEN COSTS <i>&#183;</i> </span><span class="ticker-set">GUANGZHOU TO KIGALI <i>&#183;</i> <b>CLEAR PRICES</b> <i>&#183;</i> HONEST TAXES <i>&#183;</i> <b>TRACKED CARGO</b> <i>&#183;</i> NO HIDDEN COSTS <i>&#183;</i> </span></div></div>
 <section class="tile alt" id="how">
   <div class="tile-in">
     <p class="kicker">How it works</p>
     <h2 class="head rv">Five steps. No surprises.</h2>
     <p class="sub rv" style="--d:.08s">Five steps, and you only pay once the real weight of your cargo is known.</p>
     <div class="story">
-      <div class="beat" id="prices"><span class="beat-num" aria-hidden="true">01</span>
+      <div class="beat" id="prices">
         <div class="beat-head">
           <span class="beat-disc" aria-hidden="true">1</span>
           <div>
@@ -565,7 +457,7 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
           </div>
         </div>
         <p class="beat-p">Tell us what is coming in the QOMEZA app: your supplier's details and the goods you bought. Work it out the same way the QOMEZA app does: freight, duty and VAT, each on its own line.</p>
-      <div class="est rv showcase">
+      <div class="est rv">
         <p class="est-label">What kind of goods is it?</p>
         <div class="goods-row" role="group" aria-label="Kind of goods">
           <button type="button" class="goods-chip on" id="goodsNormal" aria-pressed="true"><span class="goods-name">Normal goods</span><span class="goods-sub">Standard handling</span></button>
@@ -611,7 +503,7 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
         <a class="est-cta" href="https://wa.me/250784880996">Chat on WhatsApp</a>
       </div>
       </div>
-      <div class="beat"><span class="beat-num" aria-hidden="true">02</span>
+      <div class="beat">
         <div class="beat-head">
           <span class="beat-disc" aria-hidden="true">2</span>
           <div>
@@ -622,7 +514,7 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
         <p class="beat-p">Your suppliers send goods to our Guangzhou warehouse. Every box is scanned, measured, and weighed on arrival, and matched to your order.</p>
         <p class="beat-p">Final price is set after our warehouse weighs your cargo. You never pay before this.</p>
       </div>
-      <div class="beat"><span class="beat-num" aria-hidden="true">03</span>
+      <div class="beat">
         <div class="beat-head">
           <span class="beat-disc" aria-hidden="true">3</span>
           <div>
@@ -633,7 +525,7 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
         <p class="beat-p">The final price comes from the final chargeable weight, so you only pay once the real weight of your cargo is known.</p>
         <p class="beat-p">When the price is ready, pay in the app with MTN MoMo or your wallet balance. No hidden costs.</p>
       </div>
-      <div class="beat"><span class="beat-num" aria-hidden="true">04</span>
+      <div class="beat">
         <div class="beat-head">
           <span class="beat-disc" aria-hidden="true">4</span>
           <div>
@@ -642,7 +534,7 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
           </div>
         </div>
         <p class="beat-p">Once paid, your shipment travels to Kigali, and you track it the whole way in the app.</p>
-      <div class="flight-chip rv showcase">
+      <div class="flight-chip rv">
         <span class="fc-disc" aria-hidden="true"><svg class="z-arrows" viewBox="342 390 186 304" aria-hidden="true"><path fill-rule="nonzero" fill="#00FFFF" fill-opacity="1" d="M 517.40625 443.339844 L 482.675781 413.09375 L 398.425781 399.9375 L 446.441406 443.339844 L 352.597656 443.339844 L 352.597656 496.636719 L 446.441406 496.636719 L 398.425781 540.039062 L 482.675781 526.882812 L 517.40625 496.636719 L 518.285156 495.871094 L 518.285156 444.105469 Z M 517.40625 443.339844 " /><path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 423.277344 587.605469 L 471.824219 543.722656 L 387.574219 556.878906 L 352.292969 587.605469 L 351.964844 587.890625 L 351.964844 640.136719 L 352.292969 640.421875 L 387.574219 671.148438 L 471.824219 684.304688 L 423.277344 640.421875 L 517.65625 640.421875 L 517.65625 587.605469 Z M 423.277344 587.605469 " /></svg></span>
         <span class="fc-main">
           <span class="fc-label"><span>Next flight</span><span class="fc-dot" aria-hidden="true"></span></span>
@@ -716,7 +608,7 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
           </div>
         </div></div></div>
       </div>
-      <div class="beat finale" id="pickup"><svg class="finale-z" viewBox="342 390 186 304" aria-hidden="true"><path fill-rule="nonzero" fill="#00FFFF" fill-opacity="1" d="M 517.40625 443.339844 L 482.675781 413.09375 L 398.425781 399.9375 L 446.441406 443.339844 L 352.597656 443.339844 L 352.597656 496.636719 L 446.441406 496.636719 L 398.425781 540.039062 L 482.675781 526.882812 L 517.40625 496.636719 L 518.285156 495.871094 L 518.285156 444.105469 Z M 517.40625 443.339844 " /><path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 423.277344 587.605469 L 471.824219 543.722656 L 387.574219 556.878906 L 352.292969 587.605469 L 351.964844 587.890625 L 351.964844 640.136719 L 352.292969 640.421875 L 387.574219 671.148438 L 471.824219 684.304688 L 423.277344 640.421875 L 517.65625 640.421875 L 517.65625 587.605469 Z M 423.277344 587.605469 " /></svg><div class="finale-in"><span class="beat-num" aria-hidden="true">05</span>
+      <div class="beat finale" id="pickup"><div class="finale-in">
         <div class="beat-head">
           <span class="beat-disc" aria-hidden="true">5</span>
           <div>
@@ -820,7 +712,6 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
     </div>
     <p class="foot-legal">KOMEZA LINE LTD &#183; Registered in Rwanda<br>Kabeza Pickup Store, KK 229 A1 St, Gate 6, Kabeza, Kigali, Rwanda<br>Copyright &#169; 2026 KOMEZA LINE LTD</p>
   </div>
-<div class="foot-giant" aria-hidden="true"><svg class="logo" viewBox="1152.832031 734.273438 577.6875 144.21093699999994" role="img" aria-label="QOMEZA" xmlns="http://www.w3.org/2000/svg"><g fill-rule="nonzero"><path fill="#140033" d="M 1406.097656 809.21875 L 1387.191406 760.503906 L 1357.515625 760.503906 L 1357.515625 851.632812 L 1380.363281 851.632812 L 1380.363281 796.746094 L 1397.960938 842.046875 L 1414.371094 842.046875 L 1431.96875 796.746094 L 1431.96875 851.632812 L 1454.816406 851.632812 L 1454.816406 760.503906 L 1425.140625 760.503906 Z M 1406.097656 809.21875 "/><path fill="#140033" d="M 1468.207031 851.632812 L 1540.691406 851.632812 L 1540.691406 828.785156 L 1491.054688 828.785156 L 1491.054688 817.492188 L 1491.109375 817.492188 L 1491.109375 794.644531 L 1491.054688 794.644531 L 1491.054688 783.222656 L 1540.691406 783.222656 L 1540.691406 760.503906 L 1468.207031 760.503906 Z M 1468.207031 851.632812 "/><path fill="#140033" d="M 1535.304688 794.644531 L 1499.808594 794.644531 L 1499.808594 817.492188 L 1535.304688 817.492188 Z M 1535.304688 794.644531 "/><path fill="#140033" d="M 1668.453125 813.816406 L 1677.117188 790.839844 L 1685.785156 813.816406 Z M 1690.378906 760.503906 L 1663.855469 760.503906 L 1629.714844 851.632812 L 1654.269531 851.632812 L 1659.914062 836.664062 L 1694.320312 836.664062 L 1699.964844 851.632812 L 1724.519531 851.632812 Z M 1690.378906 760.503906 "/><path fill="#00FFFF" d="M 1626.285156 760.808594 L 1626.285156 760.453125 L 1625.875 760.453125 Z M 1626.285156 760.808594 "/><path fill="#00FFFF" d="M 1626.285156 785.234375 L 1626.285156 784.875 L 1625.875 785.234375 Z M 1626.285156 785.234375 "/><path fill="#366DD8" d="M 1625.875 760.453125 L 1609.730469 746.390625 L 1570.558594 740.273438 L 1592.882812 760.453125 L 1549.25 760.453125 L 1549.25 785.234375 L 1592.882812 785.234375 L 1570.558594 805.410156 L 1609.730469 799.296875 L 1625.875 785.234375 L 1626.285156 784.875 L 1626.285156 760.808594 Z M 1625.875 760.453125 "/><path fill="#00FFFF" d="M 1548.957031 827.527344 L 1548.957031 827.660156 L 1549.109375 827.527344 Z M 1548.957031 827.527344 "/><path fill="#00FFFF" d="M 1548.957031 852.082031 L 1549.109375 852.082031 L 1548.957031 851.949219 Z M 1548.957031 852.082031 "/><path fill="#366DD8" d="M 1582.113281 827.527344 L 1604.683594 807.125 L 1565.511719 813.242188 L 1549.109375 827.527344 L 1548.957031 827.660156 L 1548.957031 851.949219 L 1549.109375 852.082031 L 1565.511719 866.371094 L 1604.683594 872.484375 L 1582.113281 852.082031 L 1625.992188 852.082031 L 1625.992188 827.527344 Z M 1582.113281 827.527344 "/><path fill="#140033" d="M 1219.941406 785.800781 C 1220.355469 786.148438 1220.753906 786.519531 1221.144531 786.894531 C 1220.957031 786.710938 1220.785156 786.511719 1220.589844 786.335938 C 1220.382812 786.144531 1220.15625 785.980469 1219.941406 785.800781 "/><path fill="#140033" d="M 1206.128906 829.6875 C 1192.398438 829.6875 1181.261719 818.554688 1181.261719 804.824219 C 1181.261719 791.089844 1192.398438 779.957031 1206.128906 779.957031 C 1210.011719 779.957031 1213.671875 780.871094 1216.949219 782.460938 C 1217.097656 782.53125 1217.246094 782.601562 1217.394531 782.671875 C 1217.78125 782.871094 1218.160156 783.078125 1218.535156 783.292969 C 1218.945312 783.527344 1219.347656 783.773438 1219.746094 784.03125 C 1219.929688 784.152344 1220.113281 784.273438 1220.292969 784.398438 C 1220.785156 784.738281 1221.265625 785.097656 1221.734375 785.472656 C 1221.867188 785.582031 1222 785.691406 1222.128906 785.800781 C 1222.34375 785.984375 1222.570312 786.144531 1222.78125 786.335938 C 1222.972656 786.511719 1223.144531 786.710938 1223.332031 786.894531 C 1223.613281 787.160156 1223.878906 787.4375 1224.148438 787.71875 C 1224.277344 787.863281 1224.410156 788.003906 1224.539062 788.148438 C 1228.539062 792.5625 1230.996094 798.398438 1230.996094 804.824219 C 1230.996094 818.554688 1219.863281 829.6875 1206.128906 829.6875 M 1238.863281 769.199219 C 1234.445312 765.261719 1229.386719 762.304688 1223.699219 760.335938 C 1218.007812 758.367188 1212.1875 757.382812 1206.234375 757.382812 C 1200.367188 757.382812 1194.589844 758.367188 1188.902344 760.335938 C 1183.210938 762.304688 1178.132812 765.261719 1173.667969 769.199219 C 1169.207031 773.140625 1165.613281 778.085938 1162.902344 784.039062 C 1160.1875 789.992188 1158.832031 796.90625 1158.832031 804.785156 C 1158.832031 812.664062 1160.1875 819.558594 1162.902344 825.464844 C 1165.613281 831.375 1169.207031 836.320312 1173.667969 840.304688 C 1178.132812 844.289062 1183.210938 847.261719 1188.902344 849.234375 C 1194.589844 851.203125 1200.367188 852.1875 1206.234375 852.1875 C 1210.609375 852.1875 1215.117188 851.574219 1219.757812 850.347656 L 1226.847656 862.691406 L 1243.394531 853.105469 L 1236.960938 841.945312 C 1241.949219 838.003906 1245.976562 832.949219 1249.042969 826.78125 C 1252.101562 820.609375 1253.636719 813.277344 1253.636719 804.785156 C 1253.636719 796.90625 1252.277344 789.992188 1249.566406 784.039062 C 1246.851562 778.085938 1243.285156 773.140625 1238.863281 769.199219 "/><path fill="#140033" d="M 1337.519531 769.199219 C 1333.097656 765.261719 1328.042969 762.308594 1322.355469 760.335938 C 1316.664062 758.367188 1310.84375 757.382812 1304.890625 757.382812 C 1299.023438 757.382812 1293.246094 758.367188 1287.558594 760.335938 C 1281.867188 762.308594 1276.789062 765.261719 1272.324219 769.199219 C 1267.863281 773.140625 1264.269531 778.085938 1261.558594 784.035156 C 1258.84375 789.992188 1257.488281 796.90625 1257.488281 804.785156 C 1257.488281 812.664062 1258.84375 819.558594 1261.558594 825.464844 C 1264.269531 831.375 1267.863281 836.320312 1272.324219 840.304688 C 1276.789062 844.285156 1281.867188 847.261719 1287.558594 849.234375 C 1293.246094 851.203125 1299.023438 852.1875 1304.890625 852.1875 C 1310.84375 852.1875 1316.664062 851.203125 1322.355469 849.234375 C 1328.042969 847.261719 1333.097656 844.285156 1337.519531 840.304688 C 1341.941406 836.320312 1345.507812 831.375 1348.222656 825.464844 C 1350.933594 819.558594 1352.292969 812.664062 1352.292969 804.785156 C 1352.292969 796.90625 1350.933594 789.992188 1348.222656 784.035156 C 1345.507812 778.085938 1341.941406 773.140625 1337.519531 769.199219 "/><path fill="#FFFFFF" d="M 1267.871094 819.746094 L 1267.871094 794.472656 L 1274.667969 794.472656 L 1274.667969 813.730469 L 1284.707031 813.730469 L 1284.707031 819.746094 Z M 1267.871094 819.746094 "/><path fill="#FFFFFF" d="M 1287.34375 794.472656 L 1294.210938 794.472656 L 1294.210938 819.746094 L 1287.34375 819.746094 Z M 1287.34375 794.472656 "/><path fill="#FFFFFF" d="M 1313.46875 794.472656 L 1320.234375 794.472656 L 1320.234375 819.746094 L 1313.222656 819.746094 L 1304.925781 805.898438 L 1304.855469 805.898438 L 1304.855469 819.746094 L 1298.128906 819.746094 L 1298.128906 794.472656 L 1304.925781 794.472656 L 1313.363281 808.710938 L 1313.46875 808.710938 Z M 1313.46875 794.472656 "/><path fill="#FFFFFF" d="M 1323.972656 819.746094 L 1323.972656 794.472656 L 1340.773438 794.472656 L 1340.773438 800.488281 L 1330.519531 800.488281 L 1330.519531 804.296875 L 1338.53125 804.296875 L 1338.53125 810.171875 L 1330.519531 810.171875 L 1330.519531 813.730469 L 1341.519531 813.730469 L 1341.519531 819.746094 Z M 1323.972656 819.746094 "/></g></svg></div>
 </footer>
 
 <script>
@@ -1129,7 +1020,6 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
   var journey = document.querySelector('.journey');
   var steps = journey ? journey.querySelectorAll('.step') : [];
   var scene = document.getElementById('trackScene');
-  var atmos = document.querySelector('.atmos');
   var sceneMQ = window.matchMedia ? window.matchMedia('(min-width: 861px) and (min-height: 700px)') : { matches: false };
   var ticking = false;
   function updateScroll() {
@@ -1137,9 +1027,6 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
-    if (atmos && !RM) {
-      atmos.style.setProperty('--sh', Math.min(140, Math.max(0, window.scrollY) * 0.07).toFixed(1));
-    }
     if (journey && !RM) {
       var p;
       if (scene && sceneMQ.matches) {
@@ -1176,24 +1063,6 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
     steps.forEach(function (st) { st.classList.add('on'); });
   }
   updateScroll();
-
-  /* Service card spotlight: a soft glow follows the pointer */
-  if (!RM && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.svc').forEach(function (card) {
-      var raf = null, ev = null;
-      card.addEventListener('pointermove', function (e) {
-        ev = e;
-        if (raf) return;
-        raf = requestAnimationFrame(function () {
-          raf = null;
-          if (!ev) return;
-          var r = card.getBoundingClientRect();
-          card.style.setProperty('--x', (ev.clientX - r.left) + 'px');
-          card.style.setProperty('--y', (ev.clientY - r.top) + 'px');
-        });
-      });
-    });
-  }
 
   /* Pickup pin: bounces twice when it first scrolls into view */
   var pin = document.getElementById('pickupPin');
