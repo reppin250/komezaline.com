@@ -14,9 +14,8 @@
   --cyan:#00FFFF;
   --royal:#366DD8;
   --bg:#140033;
-  --bg-alt:#1E0A4A;
-  --card:#1E0A4A;
-  --field:#2A1154;
+  --card:rgba(38,16,84,.60);
+  --field:rgba(255,255,255,.06);
   --ink:#FFFFFF;
   --muted:#CFC6F2;
   --muted2:#9D92C9;
@@ -25,9 +24,11 @@
   --accent:#00FFFF;
   --accent-ink:#140033;
   --accent-hover:#5CFFFF;
-  --nav-bg:rgba(20,0,51,.72);
+  --nav-bg:rgba(20,0,51,.55);
   --nav-link:#E9E4FF;
-  --glow:rgba(0,255,255,.10);
+  --glass:rgba(30,10,74,.48);
+  --glass-line:rgba(255,255,255,.16);
+  --glass-fallback:#1E0A4A;
   --logo-ink:#FFFFFF;
   --logo-z-top:#00FFFF;
   --logo-z-bot:#FFFFFF;
@@ -37,9 +38,8 @@
 @media (prefers-color-scheme: light){
   :root{
     --bg:#F4F1FE;
-    --bg-alt:#FFFFFF;
-    --card:#FFFFFF;
-    --field:#FFFFFF;
+    --card:rgba(255,255,255,.78);
+    --field:rgba(255,255,255,.65);
     --ink:#140033;
     --muted:#55497E;
     --muted2:#7A6CA3;
@@ -48,9 +48,11 @@
     --accent:#366DD8;
     --accent-ink:#FFFFFF;
     --accent-hover:#4A7BE0;
-    --nav-bg:rgba(244,241,254,.82);
+    --nav-bg:rgba(244,241,254,.60);
     --nav-link:#55497E;
-    --glow:rgba(54,109,216,.12);
+    --glass:rgba(255,255,255,.50);
+    --glass-line:rgba(20,0,51,.10);
+    --glass-fallback:#FFFFFF;
     --logo-ink:#140033;
     --logo-z-top:#366DD8;
     --logo-z-bot:#366DD8;
@@ -60,16 +62,38 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Averta","Nunito Sans","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:"Averta","Nunito Sans","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{text-decoration:none}
 section{scroll-margin-top:64px}
+
+/* Blurry background field: deep indigo base with soft, large
+   royal and cyan zones, fixed behind everything. Nothing else
+   paints a background; all content lives on frosted glass. */
+.bg-field{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);-webkit-filter:blur(80px)}
+.b1{width:72vmax;height:72vmax;left:-20vmax;top:-24vmax;background:rgba(54,109,216,.50)}
+.b2{width:54vmax;height:54vmax;right:-16vmax;top:6vmax;background:rgba(0,255,255,.26)}
+.b3{width:62vmax;height:62vmax;left:10vmax;bottom:-32vmax;background:rgba(80,40,160,.45)}
+@media (prefers-color-scheme: light){
+  .b1{background:rgba(54,109,216,.36)}
+  .b2{background:rgba(0,255,255,.34)}
+  .b3{background:rgba(54,109,216,.20)}
+}
+
+/* Frosted glass: the app's chrome language on every surface.
+   Translucent fill, backdrop blur and saturate, one bright edge. */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--glass-line);border-radius:26px;box-shadow:0 18px 44px rgba(5,0,20,.25)}
+@media (prefers-color-scheme: light){.glass{box-shadow:0 14px 34px rgba(20,0,51,.10)}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .glass,.flight-chip,.nav{background:var(--glass-fallback)}
+}
 
 /* Slim glass nav */
 .nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border-bottom:1px solid var(--line)}
 .nav-in{max-width:1024px;margin:0 auto;padding:0 22px;height:48px;display:flex;align-items:center;gap:28px}
 .logo-pill{background:transparent;border-radius:9px;padding:4px 10px 4px 0;display:inline-flex;align-items:center;flex:none}
 .logo-pill svg{height:19px;width:auto;display:block}
-.logo-pill.small svg{height:22px}
+.logo-pill.small svg{height:20px}
 .logo-pill svg path:nth-of-type(1),.logo-pill svg path:nth-of-type(2),.logo-pill svg path:nth-of-type(3),.logo-pill svg path:nth-of-type(4),.logo-pill svg path:nth-of-type(11),.logo-pill svg path:nth-of-type(12),.logo-pill svg path:nth-of-type(13){fill:var(--logo-ink)}
 .logo-pill svg path:nth-of-type(7){fill:var(--logo-z-top)}
 .logo-pill svg path:nth-of-type(8),.logo-pill svg path:nth-of-type(9){fill:var(--logo-z-bot-sliver)}
@@ -78,37 +102,49 @@ section{scroll-margin-top:64px}
 .nav nav{display:flex;gap:26px;margin-left:6px}
 .nav nav a{color:var(--nav-link);font-size:12.5px;font-weight:600}
 .nav nav a:hover{color:var(--ink)}
-.nav-cta{margin-left:auto;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 14px;flex:none}
-.nav-cta:hover{background:var(--accent-hover)}
 @media(max-width:820px){.nav nav{display:none}}
 
-/* Tiles */
-.tile{padding:110px 0}
-@media(max-width:700px){.tile{padding:76px 0}}
-.tile-in{max-width:980px;margin:0 auto;padding:0 22px;text-align:center}
-.tile{background:var(--bg);color:var(--ink)}
-.tile.alt{background:var(--bg-alt)}
+/* Type */
 .kicker{font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
 h1.head,h2.head{font-size:clamp(2.5rem,5.6vw,4rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:18px 0 20px}
 h1.head .accent,h2.head .accent{color:var(--accent)}
-.sub{font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.5;max-width:660px;margin:0 auto}
-.sub{color:var(--muted)}
-.links{margin-top:28px;display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
-.lnk{font-size:1.08rem;font-weight:600}
+.sub{font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.5;max-width:660px;margin:0 auto;color:var(--muted)}
+.links{margin-top:26px;display:flex;gap:36px;justify-content:center;flex-wrap:wrap;align-items:center}
+.lnk{font-size:1.08rem;font-weight:600;color:var(--accent)}
 .lnk::after{content:" \203A";font-weight:600}
-.lnk{color:var(--accent)}
 .lnk:hover{text-decoration:underline}
 
-/* Next flight card: mirrors the app flight chip (Home) at website
-   scale. One slim card: Z disc, next flight day and cutoff, a route
-   line whose fill is the elapsed fraction of the current flight
-   cycle with the tiny Z glyph riding at its tip, and the live
-   countdown to the cutoff. Dark (default): flat #1E0A4A card via
-   --card, disc flat Dark Indigo with a 2px Cyan ring and the Z in
-   Cyan over White, label and countdown flat Cyan. Light: white
-   card, white disc with the Z in Indigo over Royal, label and
-   countdown Royal. The Kigali end dot stays green in both. */
-.flight-chip{display:flex;align-items:center;gap:18px;max-width:600px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 22px 18px 18px;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+/* Scroll 1: the hero, one screen */
+.hero{min-height:calc(100vh - 48px);min-height:calc(100svh - 48px);display:flex;align-items:center;padding:28px 0 36px}
+.hero-in{max-width:980px;margin:0 auto;padding:0 22px;text-align:center;width:100%}
+.hero .flight-chip{margin-top:32px}
+
+/* Hero route arc: Guangzhou to Kigali, the signature line */
+.route-arc{max-width:920px;margin:30px auto 0}
+.route-arc svg{display:block;width:100%;height:auto;overflow:visible}
+.arc-track{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;opacity:.14}
+.arc-path{fill:none;stroke:url(#arcGrad);stroke-width:2;stroke-linecap:round;opacity:.9}
+.gs-a{stop-color:#366DD8}
+.gs-b{stop-color:#00FFFF}
+.gs-c{stop-color:#00FFFF}
+@media (prefers-color-scheme: light){.gs-b{stop-color:#366DD8}}
+.arc-dot{fill:var(--muted2)}
+.arc-dot.end{fill:var(--accent)}
+.kgl-ring{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
+.arc-label{fill:var(--muted);font-size:14px;font-weight:600;letter-spacing:.05em}
+.plane-icon{fill:var(--accent)}
+@keyframes ringPulse{0%{transform:scale(.6);opacity:.55}70%{transform:scale(2.4);opacity:0}100%{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion: no-preference){
+  .js .arc-path{stroke-dasharray:1;stroke-dashoffset:1}
+  .route-arc.arrived .kgl-ring{animation:ringPulse 2.8s ease-out infinite}
+}
+
+/* Next flight chip: mirrors the app flight chip, as a glass strip
+   in the hero. Disc, next flight day and cutoff, a route line
+   whose fill is the elapsed fraction of the current flight cycle
+   with the tiny Z glyph riding at its tip, and the live countdown
+   to the cutoff. */
+.flight-chip{display:flex;align-items:center;gap:18px;max-width:600px;margin:0 auto;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--glass-line);border-radius:22px;padding:18px 22px 18px 18px;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.28)}
 .fc-disc{width:56px;height:56px;flex:none;border-radius:50%;background:#140033;border:2px solid #00FFFF;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 .fc-disc svg{width:auto;height:36px;display:block}
 .fc-main{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -150,109 +186,123 @@ h1.head .accent,h2.head .accent{color:var(--accent)}
   .fc-route-plane,.fc-route-fill,.fc-route-trail{transition:none}
 }
 
-/* Estimator: mirrors the app Ship form */
-.est{max-width:760px;margin:48px auto 0;text-align:left}
-.est-label{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin:26px 0 10px}
+/* Scroll 2: one glass stack */
+.stack{max-width:980px;margin:0 auto;padding:2px 22px 24px;display:flex;flex-direction:column;gap:16px}
+.panel{padding:26px 26px;scroll-margin-top:64px}
+@media(max-width:560px){.panel{padding:22px 18px;border-radius:22px}}
+.panel-head{margin-bottom:8px}
+.panel-head .head{font-size:clamp(1.35rem,4vw,2.3rem);margin:10px 0 2px}
+
+/* Estimator: mirrors the app Ship form, compact spacing */
+.est{max-width:760px;margin:6px auto 0;text-align:left}
+.est-label{display:block;font-size:.95rem;font-weight:700;color:var(--ink);margin:14px 0 7px}
 .est-label:first-child{margin-top:0}
 .est-label .cm{color:var(--muted2);font-weight:600}
-.goods-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.goods-row{grid-template-columns:1fr}}
-.goods-chip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-align:left;font-family:inherit;cursor:pointer;color:var(--ink)}
-.goods-chip .goods-name{display:block;font-size:1.05rem;font-weight:800}
-.goods-chip .goods-sub{display:block;font-size:.9rem;color:var(--muted);margin-top:3px;line-height:1.4}
+.goods-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.goods-chip{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 14px;text-align:left;font-family:inherit;cursor:pointer;color:var(--ink)}
+.goods-chip .goods-name{display:block;font-size:.98rem;font-weight:800}
+.goods-chip .goods-sub{display:block;font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.35}
 .goods-chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .goods-chip.on .goods-sub{color:var(--accent-ink);opacity:.82}
-.inside-input{width:100%;background:var(--field);border:1px solid var(--line);border-radius:16px;color:var(--ink);padding:16px 18px;font-size:1.05rem;font-family:inherit}
+.inside-input{width:100%;background:var(--field);border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:12px 14px;font-size:1rem;font-family:inherit}
 .inside-input::placeholder{color:var(--muted2)}
 .inside-input:focus{outline:none;border-color:var(--accent)}
-.field-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:26px}
-@media(max-width:560px){.field-row{grid-template-columns:1fr}}
-.field-card{background:var(--field);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px}
+.field-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.field-card{background:var(--field);border:1px solid var(--line);border-radius:15px;padding:9px 12px 11px}
 .field-card:focus-within{border-color:var(--accent)}
-.field-card label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.field-card input{width:100%;background:transparent;border:0;color:var(--ink);font-size:1.35rem;font-weight:700;font-family:inherit;padding:0}
+.field-card label{display:block;font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.field-card input{width:100%;background:transparent;border:0;color:var(--ink);font-size:1.12rem;font-weight:700;font-family:inherit;padding:0}
 .field-card input::placeholder{color:var(--muted2)}
 .field-card input:focus{outline:none}
 .field-card input::-webkit-outer-spin-button,.field-card input::-webkit-inner-spin-button,.dims-row input::-webkit-outer-spin-button,.dims-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .field-card input[type=number],.dims-row input[type=number]{-moz-appearance:textfield;appearance:textfield}
-.stepper{display:flex;align-items:center;gap:10px}
-.stepper button{width:38px;height:38px;flex:none;background:transparent;border:1px solid var(--line);border-radius:11px;color:var(--accent);font-size:1.25rem;font-weight:800;font-family:inherit;cursor:pointer;line-height:1;padding:0}
-.stepper span{font-size:1.35rem;font-weight:700;min-width:26px;text-align:center}
-.dims-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
-.dims-row input{background:var(--field);border:1px solid var(--line);border-radius:16px;color:var(--ink);font-size:1.3rem;font-weight:700;font-family:inherit;text-align:center;padding:15px 6px;width:100%}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:32px;height:32px;flex:none;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--accent);font-size:1.15rem;font-weight:800;font-family:inherit;cursor:pointer;line-height:1;padding:0}
+.stepper span{font-size:1.12rem;font-weight:700;min-width:22px;text-align:center}
+.dims-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.dims-row input{background:var(--field);border:1px solid var(--line);border-radius:14px;color:var(--ink);font-size:1.12rem;font-weight:700;font-family:inherit;text-align:center;padding:10px 4px;width:100%}
 .dims-row input::placeholder{color:var(--muted2)}
 .dims-row input:focus{outline:none;border-color:var(--accent)}
-.dims-row .times{align-self:center;color:var(--muted);font-size:1.15rem}
-.est-help{color:var(--muted);font-size:.98rem;line-height:1.55;margin-top:14px}
-.est-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:28px}
-.est-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.est-pill{background:var(--accent);color:var(--accent-ink);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:7px 14px}
+.dims-row .times{align-self:center;color:var(--muted);font-size:1.05rem}
+.est-help{color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:10px}
+.est-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+.est-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.est-pill{background:var(--accent);color:var(--accent-ink);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:6px 13px}
 .est-dash{color:var(--muted2);font-size:1.3rem;line-height:1}
-.est-empty-title{font-size:1.12rem;font-weight:800;color:var(--ink);line-height:1.4}
-.est-row{font-size:1.02rem;font-variant-numeric:tabular-nums;color:var(--ink);padding:4px 0}
-.est-total{border-top:1px solid var(--line);padding-top:12px;margin-top:10px;font-size:1.25rem;font-weight:800;color:var(--ink)}
+.est-empty-title{font-size:1.05rem;font-weight:800;color:var(--ink);line-height:1.4}
+.est-row{font-size:.98rem;font-variant-numeric:tabular-nums;color:var(--ink);padding:3px 0}
+.est-total{border-top:1px solid var(--line);padding-top:10px;margin-top:8px;font-size:1.18rem;font-weight:800;color:var(--ink)}
 .est-total span{color:var(--accent)}
-.est-fine{color:var(--muted);font-size:.95rem;line-height:1.5;margin-top:12px}
-.est-foot{color:var(--muted);font-size:.92rem;margin-top:18px}
-.est-cta{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);font-size:1.12rem;font-weight:800;border-radius:999px;padding:19px 20px;margin-top:26px}
+.est-fine{color:var(--muted);font-size:.9rem;line-height:1.5;margin-top:10px}
+.est-foot{color:var(--muted);font-size:.85rem;margin-top:12px}
+.est-cta{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);font-size:1.05rem;font-weight:800;border-radius:999px;padding:14px 20px;margin-top:16px}
 .est-cta:hover{background:var(--accent-hover)}
 
-/* Journey */
-.journey{max-width:620px;margin:52px auto 0;text-align:left;position:relative;--p:1}
-.step{display:flex;gap:18px;position:relative;padding-bottom:32px}
-.step:last-child{padding-bottom:0}
-.step::before{display:none}
-.step:last-child::before{display:none}
-.step-dot{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;z-index:1}
-.step h3{font-size:1.14rem;font-weight:800;margin-bottom:5px;padding-top:5px;color:var(--ink)}
-.step p{color:var(--muted)}
+/* How it works: five tight rows */
+.hrow{display:flex;gap:14px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.hrow:first-child{border-top:0;padding-top:2px}
+.hdisc{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex:none}
+.hrow h3{font-size:1.06rem;font-weight:800;line-height:1.25;color:var(--ink)}
+.hrow p{color:var(--muted);font-size:.92rem;line-height:1.45;margin-top:2px}
 
-/* The story: five beats that explain how the app works, top to bottom */
-.story{max-width:760px;margin:0 auto;text-align:left}
-.beat{margin-top:76px}
-.beat:first-child{margin-top:52px}
-.beat-head{display:flex;align-items:center;gap:16px}
-.beat-disc{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center;flex:none}
-.beat-kicker{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-.beat h3{font-size:clamp(1.45rem,3vw,1.95rem);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-top:5px;color:var(--ink)}
-.beat-p{color:var(--muted);line-height:1.55;margin-top:14px;max-width:660px}
-.beat .est{margin-top:30px}
-.beat .flight-chip{margin-top:30px}
-.beat .journey{margin-top:36px}
-.beat-pickup{margin-top:28px;text-align:center}
-.beat-pickup .links{margin-top:24px}
+/* Tracking, told slim: one horizontal line, nine dots that
+   light in sequence when the panel scrolls into view. Default
+   state (no JS, reduced motion) is fully lit. */
+.track{position:relative;margin-top:14px;height:94px}
+.track-line{position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;background:var(--line);border-radius:2px}
+.track-fill{position:absolute;left:0;top:0;height:100%;width:100%;background:var(--accent);border-radius:2px;transition:width .3s linear}
+.track-dots{position:absolute;inset:0;display:flex}
+.tstep{flex:1;position:relative}
+.tdot{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--accent);border:2px solid var(--accent);z-index:1}
+.tl{position:absolute;left:50%;transform:translateX(-50%);width:88px;text-align:center;font-size:.6rem;font-weight:600;line-height:1.3;color:var(--muted)}
+.tl.above{bottom:calc(50% + 13px)}
+.tl.below{top:calc(50% + 13px)}
+.tstep:first-child .tl{left:-2px;transform:none;text-align:left}
+.tstep:last-child .tl{left:auto;right:-2px;transform:none;text-align:right}
+@media(min-width:700px){.tl{font-size:.68rem;width:106px}}
+@media (prefers-reduced-motion: no-preference){
+  .js .tdot{background:var(--card);border-color:var(--line);transition:background .35s ease,border-color .35s ease}
+  .js .tdot.on{background:var(--accent);border-color:var(--accent)}
+  .js .tl{color:var(--muted2);transition:color .35s ease}
+  .js .tdot.on .tl{color:var(--muted)}
+}
+@media (prefers-reduced-motion: reduce){.track-fill{transition:none}}
 
-/* Services */
-.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px 68px;max-width:980px;margin:58px auto 0;text-align:left}
-@media(max-width:760px){.svc-grid{grid-template-columns:1fr;gap:38px}}
-.svc h3{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
-.svc p{color:var(--muted);font-size:1.02rem;margin-top:8px;line-height:1.55}
-.tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.2em;color:var(--accent);border:1px solid var(--line-accent);padding:5px 11px;border-radius:999px;margin-bottom:12px;text-transform:uppercase}
+/* Services: one line of small glass chips */
+.mini-label{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:16px}
+.svc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.svc-chip{background:var(--glass);border:1px solid var(--glass-line);border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:700;color:var(--ink)}
 
-/* Pickup */
-.pickup-addr{font-size:clamp(1.3rem,3vw,1.7rem);font-weight:800;letter-spacing:-.01em;margin-top:30px}
-.pickup-lines{color:var(--muted);font-size:1.08rem;margin-top:12px;line-height:1.55}
-
-/* About and contact */
-.about-p{font-size:1.13rem;color:var(--muted);max-width:730px;margin:34px auto 0;line-height:1.62}
-.about-p strong{color:var(--ink)}
-
-/* Footer */
-footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px;font-size:12px}
-.foot-in{max-width:1024px;margin:0 auto;padding:0 22px}
-.foot-top{display:flex;gap:34px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
-.foot-cols{display:flex;gap:56px;flex-wrap:wrap}
-.foot-cols h4{color:var(--ink);font-size:12px;font-weight:700;margin-bottom:9px}
-.foot-cols a{display:block;color:var(--muted);margin-bottom:7px}
-.foot-cols a:hover{color:var(--ink)}
-.foot-legal{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted2);line-height:1.7}
+/* Finale: pickup at display size, contact row, slim footer */
+.finale-panel{text-align:center}
+.finale-panel .kicker{justify-content:center}
+.pin-wrap{display:flex;justify-content:center}
+.pin{width:32px;height:32px;display:block}
+.pin path{fill:var(--accent)}
+@keyframes pinBounce{0%{transform:translateY(-7px)}35%{transform:translateY(0)}60%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion: no-preference){.pin.play{animation:pinBounce .85s ease-in-out 2}}
+.pickup-addr{font-size:clamp(1.65rem,5vw,2.4rem);font-weight:800;letter-spacing:-.01em;margin-top:12px;color:var(--ink)}
+.pickup-sub{font-size:clamp(1.05rem,2.6vw,1.3rem);font-weight:700;margin-top:4px;color:var(--ink)}
+.pickup-lines{color:var(--muted);font-size:1rem;margin-top:10px;line-height:1.55}
+.finale-panel .links{margin-top:18px}
+.copy-btn{background:none;border:1px solid var(--line-accent);color:var(--accent);font:inherit;font-size:1rem;font-weight:600;border-radius:999px;padding:7px 18px;cursor:pointer;align-self:center}
+.copy-btn:hover{border-color:var(--accent)}
+.contact-row{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;display:flex;gap:14px 22px;flex-wrap:wrap;justify-content:center;align-items:center}
+.wa-btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1rem;border-radius:999px;padding:12px 22px}
+.wa-btn:hover{background:var(--accent-hover)}
+.contact-row .lnk{font-size:1rem}
+.foot-bar{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;justify-content:space-between;padding:14px 20px;border-radius:18px}
+.foot-note{color:var(--muted2);font-size:12px}
+.foot-links{display:flex;gap:20px}
+.foot-links a{color:var(--muted);font-size:12px;font-weight:600}
+.foot-links a:hover{color:var(--ink)}
 
 /* Scroll progress bar */
 .progress{position:fixed;top:48px;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none}
 
-/* Hero headline word reveal: masked words rise in on load. The hidden
-   start state only exists under .js with motion allowed, so the
-   headline is plain static text with no JS or reduced motion. */
+/* Hero headline word reveal: masked words rise in on load. The
+   hidden start state only exists under .js with motion allowed,
+   so the headline is plain static text otherwise. */
 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.13em;margin-bottom:-.13em}
 .wi{display:inline-block}
 @keyframes wordUp{to{transform:translateY(0)}}
@@ -260,127 +310,14 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
   .js .wi{transform:translateY(115%);animation:wordUp .85s cubic-bezier(.16,.7,.24,1) forwards;animation-delay:calc(120ms + var(--i,0)*60ms)}
 }
 
-/* Hero route arc: Guangzhou to Kigali, the signature line */
-.route-arc{max-width:920px;margin:54px auto 0}
-.route-arc svg{display:block;width:100%;height:auto;overflow:visible}
-.arc-track{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;opacity:.14}
-.arc-path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;opacity:.9}
-.arc-dot{fill:var(--muted2)}
-.arc-dot.end{fill:var(--accent)}
-.kgl-ring{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
-.arc-label{fill:var(--muted);font-size:14px;font-weight:600;letter-spacing:.05em}
-.plane-icon{fill:var(--accent)}
-@keyframes ringPulse{0%{transform:scale(.6);opacity:.55}70%{transform:scale(2.4);opacity:0}100%{transform:scale(2.4);opacity:0}}
-@media (prefers-reduced-motion: no-preference){
-  .js .arc-path{stroke-dasharray:1;stroke-dashoffset:1}
-  .route-arc.arrived .kgl-ring{animation:ringPulse 2.8s ease-out infinite}
-}
-
-
-/* Journey: one rail that draws with scroll progress (--p, 0 to 1).
-   With no JS, --p stays 1 and the full line shows. */
-.journey::before{content:"";position:absolute;left:16px;top:17px;bottom:17px;width:2px;border-radius:2px;background:var(--line)}
-.journey::after{content:"";position:absolute;left:16px;top:17px;bottom:17px;width:2px;border-radius:2px;background:var(--accent);transform:scaleY(var(--p,1));transform-origin:top}
-@media (prefers-reduced-motion: no-preference){
-  .js .step-dot{background:var(--card);border:2px solid var(--line);color:var(--muted);transition:background .4s ease,color .4s ease,border-color .4s ease}
-  .js .step.on .step-dot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-  .js .step>div:last-child{opacity:.28;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
-  .js .step.on>div:last-child{opacity:1;transform:none}
-}
-
-
-/* Pickup pin and copy button */
-.pin-wrap{display:flex;justify-content:center;margin-top:36px}
-.pin{width:34px;height:34px;display:block}
-.pin path{fill:var(--accent)}
-@keyframes pinBounce{0%{transform:translateY(-7px)}35%{transform:translateY(0)}60%{transform:translateY(-4px)}100%{transform:translateY(0)}}
-@media (prefers-reduced-motion: no-preference){
-  .pin.play{animation:pinBounce .85s ease-in-out 2}
-}
-.copy-btn{background:none;border:1px solid var(--line-accent);color:var(--accent);font:inherit;font-size:1rem;font-weight:600;border-radius:999px;padding:7px 18px;cursor:pointer;align-self:center}
-.copy-btn:hover{border-color:var(--accent)}
-
-/* Reveal on scroll: hidden start state only under .js with motion
-   allowed, so no-JS and reduced-motion visitors see everything. */
+/* Reveal on scroll: hidden start state only under .js with
+   motion allowed, so no-JS and reduced-motion visitors see
+   everything. */
 @media (prefers-reduced-motion: no-preference){
   .js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;transition-delay:var(--d,0s)}
   .js .rv.in{opacity:1;transform:none}
-  .svc-grid .rv:nth-child(2){--d:.05s}
-  .svc-grid .rv:nth-child(3){--d:.1s}
-  .svc-grid .rv:nth-child(4){--d:.15s}
-  .svc-grid .rv:nth-child(5){--d:.2s}
-  .svc-grid .rv:nth-child(6){--d:.25s}
-  .svc-grid .rv:nth-child(7){--d:.3s}
 }
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-}
-
-/* ============================================================
-   Correction pass: flat and minimal. The cinematic decoration
-   came off (aurora, grain, ticker, giant numerals, showcase
-   glow frames, footer giant wordmark, finale watermark).
-   What remains: flat grounds in both themes, the story, the
-   living components, and one brand moment in the hero, the
-   arc's Royal to Cyan gradient stroke.
-   ============================================================ */
-
-/* The finale panel is full-bleed; keep the page from
-   scrolling sideways because of it */
-body{overflow-x:clip}
-
-/* Hero arc: Royal to Cyan gradient stroke */
-.arc-path{stroke:url(#arcGrad)}
-.gs-a{stop-color:#366DD8}
-.gs-b{stop-color:#00FFFF}
-.gs-c{stop-color:#00FFFF}
-@media (prefers-color-scheme: light){
-  .gs-b{stop-color:#366DD8}
-}
-
-/* Chapter headline word reveal (JS splits words, IO adds .in) */
-.cw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
-.cwi{display:inline-block}
-@media (prefers-reduced-motion: no-preference){
-  .js .cwi{transform:translateY(115%);transition:transform .8s cubic-bezier(.16,.7,.24,1);transition-delay:calc(60ms + var(--i,0)*55ms)}
-  .js .beat-head h3.in .cwi{transform:translateY(0)}
-}
-
-/* Step 4 sticky tracking scene (tall, wide screens; motion allowed) */
-.journey-rider{position:absolute;left:17px;top:calc(17px + (100% - 34px) * var(--p,1));transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--card);border:1.5px solid var(--accent);display:grid;place-items:center;z-index:2;pointer-events:none}
-.journey-rider svg{width:auto;height:18px;display:block}
-@media (prefers-color-scheme: light){
-  .journey-rider svg path:nth-of-type(1){fill:#140033}
-  .journey-rider svg path:nth-of-type(2){fill:#366DD8}
-}
-@media (min-width:861px) and (min-height:700px) and (prefers-reduced-motion: no-preference){
-  .scene{height:280vh;position:relative}
-  .scene-pin{position:sticky;top:48px;min-height:calc(100vh - 48px);display:flex;flex-direction:column;justify-content:center}
-  .scene .journey{margin-top:0;width:100%}
-  .scene .step{padding-bottom:26px}
-  .scene .step:last-child{padding-bottom:0}
-}
-
-/* Services: flat icon discs, solid surface, 1px border, accent glyph */
-.svc-ico{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--accent);margin-bottom:16px}
-.svc-ico svg{width:26px;height:26px}
-
-/* Finale: step 5 as a full-bleed indigo panel, flat, no watermark */
-.finale{width:100vw;max-width:100vw;position:relative;left:50%;transform:translateX(-50%);background:var(--indigo);overflow:hidden;border-radius:0;padding:96px 22px}
-@supports not (overflow:clip){
-  .finale{width:100%;max-width:100%;left:0;transform:none;border-radius:28px}
-}
-.finale-in{max-width:760px;margin:0 auto;position:relative;z-index:1}
-.finale .beat-disc{background:#00FFFF;color:#140033}
-.finale .beat-kicker{color:#00FFFF}
-.finale h3{color:#FFFFFF}
-.finale .beat-p{color:#CFC6F2}
-.finale .pickup-addr{color:#FFFFFF;font-size:clamp(1.8rem,4.5vw,2.6rem)}
-.finale .pickup-lines{color:#CFC6F2}
-.finale .pin path{fill:#00FFFF}
-.finale .lnk{color:#00FFFF;background-image:linear-gradient(#00FFFF,#00FFFF)}
-.finale .copy-btn{color:#00FFFF;border-color:rgba(0,255,255,.45)}
-.finale .copy-btn:hover{border-color:#00FFFF}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 
 /* Micro-craft: selection, scrollbar, focus rings, kicker rules,
    link underline sweeps */
@@ -395,18 +332,19 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
 .kicker::before{content:"";width:36px;height:2px;background:var(--accent);border-radius:2px;flex:none}
 .lnk{background-image:linear-gradient(currentColor,currentColor);background-size:0% 2px;background-repeat:no-repeat;background-position:0 96%;transition:background-size .35s ease;padding-bottom:2px}
 .lnk:hover{background-size:100% 2px;text-decoration:none}
+
 </style>
 </head>
 <body>
+<div class="bg-field" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 <div class="progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="nav-in">
     <a href="index.html" class="logo-pill" aria-label="QOMEZA home"><svg class="logo" viewBox="1152.832031 734.273438 577.6875 144.21093699999994" role="img" aria-label="QOMEZA" xmlns="http://www.w3.org/2000/svg"><g fill-rule="nonzero"><path fill="#140033" d="M 1406.097656 809.21875 L 1387.191406 760.503906 L 1357.515625 760.503906 L 1357.515625 851.632812 L 1380.363281 851.632812 L 1380.363281 796.746094 L 1397.960938 842.046875 L 1414.371094 842.046875 L 1431.96875 796.746094 L 1431.96875 851.632812 L 1454.816406 851.632812 L 1454.816406 760.503906 L 1425.140625 760.503906 Z M 1406.097656 809.21875 "/><path fill="#140033" d="M 1468.207031 851.632812 L 1540.691406 851.632812 L 1540.691406 828.785156 L 1491.054688 828.785156 L 1491.054688 817.492188 L 1491.109375 817.492188 L 1491.109375 794.644531 L 1491.054688 794.644531 L 1491.054688 783.222656 L 1540.691406 783.222656 L 1540.691406 760.503906 L 1468.207031 760.503906 Z M 1468.207031 851.632812 "/><path fill="#140033" d="M 1535.304688 794.644531 L 1499.808594 794.644531 L 1499.808594 817.492188 L 1535.304688 817.492188 Z M 1535.304688 794.644531 "/><path fill="#140033" d="M 1668.453125 813.816406 L 1677.117188 790.839844 L 1685.785156 813.816406 Z M 1690.378906 760.503906 L 1663.855469 760.503906 L 1629.714844 851.632812 L 1654.269531 851.632812 L 1659.914062 836.664062 L 1694.320312 836.664062 L 1699.964844 851.632812 L 1724.519531 851.632812 Z M 1690.378906 760.503906 "/><path fill="#00FFFF" d="M 1626.285156 760.808594 L 1626.285156 760.453125 L 1625.875 760.453125 Z M 1626.285156 760.808594 "/><path fill="#00FFFF" d="M 1626.285156 785.234375 L 1626.285156 784.875 L 1625.875 785.234375 Z M 1626.285156 785.234375 "/><path fill="#366DD8" d="M 1625.875 760.453125 L 1609.730469 746.390625 L 1570.558594 740.273438 L 1592.882812 760.453125 L 1549.25 760.453125 L 1549.25 785.234375 L 1592.882812 785.234375 L 1570.558594 805.410156 L 1609.730469 799.296875 L 1625.875 785.234375 L 1626.285156 784.875 L 1626.285156 760.808594 Z M 1625.875 760.453125 "/><path fill="#00FFFF" d="M 1548.957031 827.527344 L 1548.957031 827.660156 L 1549.109375 827.527344 Z M 1548.957031 827.527344 "/><path fill="#00FFFF" d="M 1548.957031 852.082031 L 1549.109375 852.082031 L 1548.957031 851.949219 Z M 1548.957031 852.082031 "/><path fill="#366DD8" d="M 1582.113281 827.527344 L 1604.683594 807.125 L 1565.511719 813.242188 L 1549.109375 827.527344 L 1548.957031 827.660156 L 1548.957031 851.949219 L 1549.109375 852.082031 L 1565.511719 866.371094 L 1604.683594 872.484375 L 1582.113281 852.082031 L 1625.992188 852.082031 L 1625.992188 827.527344 Z M 1582.113281 827.527344 "/><path fill="#140033" d="M 1219.941406 785.800781 C 1220.355469 786.148438 1220.753906 786.519531 1221.144531 786.894531 C 1220.957031 786.710938 1220.785156 786.511719 1220.589844 786.335938 C 1220.382812 786.144531 1220.15625 785.980469 1219.941406 785.800781 "/><path fill="#140033" d="M 1206.128906 829.6875 C 1192.398438 829.6875 1181.261719 818.554688 1181.261719 804.824219 C 1181.261719 791.089844 1192.398438 779.957031 1206.128906 779.957031 C 1210.011719 779.957031 1213.671875 780.871094 1216.949219 782.460938 C 1217.097656 782.53125 1217.246094 782.601562 1217.394531 782.671875 C 1217.78125 782.871094 1218.160156 783.078125 1218.535156 783.292969 C 1218.945312 783.527344 1219.347656 783.773438 1219.746094 784.03125 C 1219.929688 784.152344 1220.113281 784.273438 1220.292969 784.398438 C 1220.785156 784.738281 1221.265625 785.097656 1221.734375 785.472656 C 1221.867188 785.582031 1222 785.691406 1222.128906 785.800781 C 1222.34375 785.984375 1222.570312 786.144531 1222.78125 786.335938 C 1222.972656 786.511719 1223.144531 786.710938 1223.332031 786.894531 C 1223.613281 787.160156 1223.878906 787.4375 1224.148438 787.71875 C 1224.277344 787.863281 1224.410156 788.003906 1224.539062 788.148438 C 1228.539062 792.5625 1230.996094 798.398438 1230.996094 804.824219 C 1230.996094 818.554688 1219.863281 829.6875 1206.128906 829.6875 M 1238.863281 769.199219 C 1234.445312 765.261719 1229.386719 762.304688 1223.699219 760.335938 C 1218.007812 758.367188 1212.1875 757.382812 1206.234375 757.382812 C 1200.367188 757.382812 1194.589844 758.367188 1188.902344 760.335938 C 1183.210938 762.304688 1178.132812 765.261719 1173.667969 769.199219 C 1169.207031 773.140625 1165.613281 778.085938 1162.902344 784.039062 C 1160.1875 789.992188 1158.832031 796.90625 1158.832031 804.785156 C 1158.832031 812.664062 1160.1875 819.558594 1162.902344 825.464844 C 1165.613281 831.375 1169.207031 836.320312 1173.667969 840.304688 C 1178.132812 844.289062 1183.210938 847.261719 1188.902344 849.234375 C 1194.589844 851.203125 1200.367188 852.1875 1206.234375 852.1875 C 1210.609375 852.1875 1215.117188 851.574219 1219.757812 850.347656 L 1226.847656 862.691406 L 1243.394531 853.105469 L 1236.960938 841.945312 C 1241.949219 838.003906 1245.976562 832.949219 1249.042969 826.78125 C 1252.101562 820.609375 1253.636719 813.277344 1253.636719 804.785156 C 1253.636719 796.90625 1252.277344 789.992188 1249.566406 784.039062 C 1246.851562 778.085938 1243.285156 773.140625 1238.863281 769.199219 "/><path fill="#140033" d="M 1337.519531 769.199219 C 1333.097656 765.261719 1328.042969 762.308594 1322.355469 760.335938 C 1316.664062 758.367188 1310.84375 757.382812 1304.890625 757.382812 C 1299.023438 757.382812 1293.246094 758.367188 1287.558594 760.335938 C 1281.867188 762.308594 1276.789062 765.261719 1272.324219 769.199219 C 1267.863281 773.140625 1264.269531 778.085938 1261.558594 784.035156 C 1258.84375 789.992188 1257.488281 796.90625 1257.488281 804.785156 C 1257.488281 812.664062 1258.84375 819.558594 1261.558594 825.464844 C 1264.269531 831.375 1267.863281 836.320312 1272.324219 840.304688 C 1276.789062 844.285156 1281.867188 847.261719 1287.558594 849.234375 C 1293.246094 851.203125 1299.023438 852.1875 1304.890625 852.1875 C 1310.84375 852.1875 1316.664062 851.203125 1322.355469 849.234375 C 1328.042969 847.261719 1333.097656 844.285156 1337.519531 840.304688 C 1341.941406 836.320312 1345.507812 831.375 1348.222656 825.464844 C 1350.933594 819.558594 1352.292969 812.664062 1352.292969 804.785156 C 1352.292969 796.90625 1350.933594 789.992188 1348.222656 784.035156 C 1345.507812 778.085938 1341.941406 773.140625 1337.519531 769.199219 "/><path fill="#FFFFFF" d="M 1267.871094 819.746094 L 1267.871094 794.472656 L 1274.667969 794.472656 L 1274.667969 813.730469 L 1284.707031 813.730469 L 1284.707031 819.746094 Z M 1267.871094 819.746094 "/><path fill="#FFFFFF" d="M 1287.34375 794.472656 L 1294.210938 794.472656 L 1294.210938 819.746094 L 1287.34375 819.746094 Z M 1287.34375 794.472656 "/><path fill="#FFFFFF" d="M 1313.46875 794.472656 L 1320.234375 794.472656 L 1320.234375 819.746094 L 1313.222656 819.746094 L 1304.925781 805.898438 L 1304.855469 805.898438 L 1304.855469 819.746094 L 1298.128906 819.746094 L 1298.128906 794.472656 L 1304.925781 794.472656 L 1313.363281 808.710938 L 1313.46875 808.710938 Z M 1313.46875 794.472656 "/><path fill="#FFFFFF" d="M 1323.972656 819.746094 L 1323.972656 794.472656 L 1340.773438 794.472656 L 1340.773438 800.488281 L 1330.519531 800.488281 L 1330.519531 804.296875 L 1338.53125 804.296875 L 1338.53125 810.171875 L 1330.519531 810.171875 L 1330.519531 813.730469 L 1341.519531 813.730469 L 1341.519531 819.746094 Z M 1323.972656 819.746094 "/></g></svg></a>
     <nav>
-      <a href="#services">Services</a>
+      <a href="#prices">Estimate</a>
       <a href="#how">How it works</a>
-      <a href="#prices">Prices</a>
       <a href="#pickup">Pickup</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -414,14 +352,13 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
 </header>
 
 <main>
-<section class="tile">
-  <div class="tile-in">
+<section class="hero">
+  <div class="hero-in">
     <p class="kicker">Guangzhou to Kigali &#183; Air freight</p>
     <h1 class="head" aria-label="From any supplier in China, to your hands in Kigali."><span class="w"><span class="wi" style="--i:0">From</span></span> <span class="w"><span class="wi" style="--i:1">any</span></span> <span class="w"><span class="wi" style="--i:2">supplier</span></span> <span class="w"><span class="wi" style="--i:3">in</span></span> <span class="w"><span class="wi" style="--i:4">China,</span></span><br><span class="accent"><span class="w"><span class="wi" style="--i:5">to</span></span> <span class="w"><span class="wi" style="--i:6">your</span></span> <span class="w"><span class="wi" style="--i:7">hands</span></span> <span class="w"><span class="wi" style="--i:8">in</span></span> <span class="w"><span class="wi" style="--i:9">Kigali.</span></span></span></h1>
     <p class="sub rv" style="--d:.5s">QOMEZA ships your goods from China to Rwanda with clear prices, honest taxes, and tracking you can follow at every step. No hidden costs.</p>
     <div class="links rv" style="--d:.65s">
       <a class="lnk" href="#prices">Estimate my price</a>
-      <a class="lnk" href="https://wa.me/250784880996">Chat on WhatsApp</a>
     </div>
     <div class="route-arc" id="routeArc" aria-hidden="true">
       <svg viewBox="0 0 1000 132" focusable="false"><defs><linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop class="gs-a" offset="0"/><stop class="gs-b" offset=".55"/><stop class="gs-c" offset="1"/></linearGradient></defs>
@@ -439,25 +376,32 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
         </g>
       </svg>
     </div>
-  </div></section>
+    <div class="flight-chip">
+        <span class="fc-disc" aria-hidden="true"><svg class="z-arrows" viewBox="342 390 186 304" aria-hidden="true"><path fill-rule="nonzero" fill="#00FFFF" fill-opacity="1" d="M 517.40625 443.339844 L 482.675781 413.09375 L 398.425781 399.9375 L 446.441406 443.339844 L 352.597656 443.339844 L 352.597656 496.636719 L 446.441406 496.636719 L 398.425781 540.039062 L 482.675781 526.882812 L 517.40625 496.636719 L 518.285156 495.871094 L 518.285156 444.105469 Z M 517.40625 443.339844 " /><path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 423.277344 587.605469 L 471.824219 543.722656 L 387.574219 556.878906 L 352.292969 587.605469 L 351.964844 587.890625 L 351.964844 640.136719 L 352.292969 640.421875 L 387.574219 671.148438 L 471.824219 684.304688 L 423.277344 640.421875 L 517.65625 640.421875 L 517.65625 587.605469 Z M 423.277344 587.605469 " /></svg></span>
+        <span class="fc-main">
+          <span class="fc-label"><span>Next flight</span><span class="fc-dot" aria-hidden="true"></span></span>
+          <span class="fc-day" id="fcDay">Wednesday</span>
+          <span class="fc-sub" id="fcSub">Cutoff Tue 6:00 PM, China time</span>
+          <span class="fc-route" aria-hidden="true">
+            <span class="fc-route-line"><span class="fc-route-fill" id="fcRouteFill"></span><span class="fc-route-trail" id="fcRouteTrail"></span><span class="fc-route-dot start"></span><span class="fc-route-dot end"></span><span class="fc-route-plane" id="fcRoutePlane"><svg viewBox="0 0 24 24" fill="currentColor"><g transform="translate(12 12) rotate(0) scale(0.82) translate(-12 -12)"><g transform="translate(1.98 3.19) scale(0.2)"><path fill="#00FFFF" fill-rule="evenodd" d="M99.5 33.9 L78.5 15.6 L27.7 7.7 L56.6 33.9 L0 33.9 L0 66.1 L56.6 66.1 L27.7 92.3 L78.5 84.3 L99.5 66.1 L100 65.6 L100 34.4 Z"/></g></g></svg></span></span>
+            <span class="fc-route-dest">Kigali</span>
+          </span>
+        </span>
+        <span class="fc-right">
+          <span class="fc-count" id="fcCount">--:--:--</span>
+          <span class="fc-left">to cutoff</span>
+        </span>
+      </div>
+  </div>
+</section>
 
-
-<section class="tile alt" id="how">
-  <div class="tile-in">
-    <p class="kicker">How it works</p>
-    <h2 class="head rv">Five steps. No surprises.</h2>
-    <p class="sub rv" style="--d:.08s">Five steps, and you only pay once the real weight of your cargo is known.</p>
-    <div class="story">
-      <div class="beat" id="prices">
-        <div class="beat-head">
-          <span class="beat-disc" aria-hidden="true">1</span>
-          <div>
-            <p class="beat-kicker">Step 1</p>
-            <h3>Create your shipment in the app</h3>
-          </div>
-        </div>
-        <p class="beat-p">Tell us what is coming in the QOMEZA app: your supplier's details and the goods you bought. Work it out the same way the QOMEZA app does: freight, duty and VAT, each on its own line.</p>
-      <div class="est rv">
+<div class="stack">
+  <section class="panel glass" id="prices">
+    <div class="panel-head">
+      <p class="kicker">Prices</p>
+      <h2 class="head">Estimate your price</h2>
+    </div>
+    <div class="est">
         <p class="est-label">What kind of goods is it?</p>
         <div class="goods-row" role="group" aria-label="Kind of goods">
           <button type="button" class="goods-chip on" id="goodsNormal" aria-pressed="true"><span class="goods-name">Normal goods</span><span class="goods-sub">Standard handling</span></button>
@@ -502,217 +446,62 @@ html{scrollbar-width:thin;scrollbar-color:#366DD8 #140033}
         <p class="est-foot">* Customs reads this value, so please write the true one.</p>
         <a class="est-cta" href="https://wa.me/250784880996">Chat on WhatsApp</a>
       </div>
-      </div>
-      <div class="beat">
-        <div class="beat-head">
-          <span class="beat-disc" aria-hidden="true">2</span>
-          <div>
-            <p class="beat-kicker">Step 2</p>
-            <h3>We receive, scan and weigh it in Guangzhou</h3>
-          </div>
-        </div>
-        <p class="beat-p">Your suppliers send goods to our Guangzhou warehouse. Every box is scanned, measured, and weighed on arrival, and matched to your order.</p>
-        <p class="beat-p">Final price is set after our warehouse weighs your cargo. You never pay before this.</p>
-      </div>
-      <div class="beat">
-        <div class="beat-head">
-          <span class="beat-disc" aria-hidden="true">3</span>
-          <div>
-            <p class="beat-kicker">Step 3</p>
-            <h3>You pay in the app</h3>
-          </div>
-        </div>
-        <p class="beat-p">The final price comes from the final chargeable weight, so you only pay once the real weight of your cargo is known.</p>
-        <p class="beat-p">When the price is ready, pay in the app with MTN MoMo or your wallet balance. No hidden costs.</p>
-      </div>
-      <div class="beat">
-        <div class="beat-head">
-          <span class="beat-disc" aria-hidden="true">4</span>
-          <div>
-            <p class="beat-kicker">Step 4</p>
-            <h3>It flies, and you follow every step</h3>
-          </div>
-        </div>
-        <p class="beat-p">Once paid, your shipment travels to Kigali, and you track it the whole way in the app.</p>
-      <div class="flight-chip rv">
-        <span class="fc-disc" aria-hidden="true"><svg class="z-arrows" viewBox="342 390 186 304" aria-hidden="true"><path fill-rule="nonzero" fill="#00FFFF" fill-opacity="1" d="M 517.40625 443.339844 L 482.675781 413.09375 L 398.425781 399.9375 L 446.441406 443.339844 L 352.597656 443.339844 L 352.597656 496.636719 L 446.441406 496.636719 L 398.425781 540.039062 L 482.675781 526.882812 L 517.40625 496.636719 L 518.285156 495.871094 L 518.285156 444.105469 Z M 517.40625 443.339844 " /><path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 423.277344 587.605469 L 471.824219 543.722656 L 387.574219 556.878906 L 352.292969 587.605469 L 351.964844 587.890625 L 351.964844 640.136719 L 352.292969 640.421875 L 387.574219 671.148438 L 471.824219 684.304688 L 423.277344 640.421875 L 517.65625 640.421875 L 517.65625 587.605469 Z M 423.277344 587.605469 " /></svg></span>
-        <span class="fc-main">
-          <span class="fc-label"><span>Next flight</span><span class="fc-dot" aria-hidden="true"></span></span>
-          <span class="fc-day" id="fcDay">Wednesday</span>
-          <span class="fc-sub" id="fcSub">Cutoff Tue 6:00 PM, China time</span>
-          <span class="fc-route" aria-hidden="true">
-            <span class="fc-route-line"><span class="fc-route-fill" id="fcRouteFill"></span><span class="fc-route-trail" id="fcRouteTrail"></span><span class="fc-route-dot start"></span><span class="fc-route-dot end"></span><span class="fc-route-plane" id="fcRoutePlane"><svg viewBox="0 0 24 24" fill="currentColor"><g transform="translate(12 12) rotate(0) scale(0.82) translate(-12 -12)"><g transform="translate(1.98 3.19) scale(0.2)"><path fill="#00FFFF" fill-rule="evenodd" d="M99.5 33.9 L78.5 15.6 L27.7 7.7 L56.6 33.9 L0 33.9 L0 66.1 L56.6 66.1 L27.7 92.3 L78.5 84.3 L99.5 66.1 L100 65.6 L100 34.4 Z"/></g></g></svg></span></span>
-            <span class="fc-route-dest">Kigali</span>
-          </span>
-        </span>
-        <span class="fc-right">
-          <span class="fc-count" id="fcCount">--:--:--</span>
-          <span class="fc-left">to cutoff</span>
-        </span>
-      </div>
-        <p class="beat-p">Follow your shipment in the QOMEZA app, from warehouse receiving in Guangzhou to arrival and pickup in Kigali.</p>
-        <div class="scene" id="trackScene"><div class="scene-pin"><div class="journey"><div class="journey-rider" id="journeyRider" aria-hidden="true"><svg viewBox="342 390 186 304" aria-hidden="true"><path fill-rule="nonzero" fill="#00FFFF" fill-opacity="1" d="M 517.40625 443.339844 L 482.675781 413.09375 L 398.425781 399.9375 L 446.441406 443.339844 L 352.597656 443.339844 L 352.597656 496.636719 L 446.441406 496.636719 L 398.425781 540.039062 L 482.675781 526.882812 L 517.40625 496.636719 L 518.285156 495.871094 L 518.285156 444.105469 Z M 517.40625 443.339844 " /><path fill-rule="nonzero" fill="#FFFFFF" fill-opacity="1" d="M 423.277344 587.605469 L 471.824219 543.722656 L 387.574219 556.878906 L 352.292969 587.605469 L 351.964844 587.890625 L 351.964844 640.136719 L 352.292969 640.421875 L 387.574219 671.148438 L 471.824219 684.304688 L 423.277344 640.421875 L 517.65625 640.421875 L 517.65625 587.605469 Z M 423.277344 587.605469 " /></svg></div>
-          <div class="step">
-            <div class="step-dot" aria-hidden="true"></div>
-            <div>
-              <h3>Shipment registered</h3>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-dot" aria-hidden="true"></div>
-            <div>
-              <h3>Received at Guangzhou warehouse</h3>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-dot" aria-hidden="true"></div>
-            <div>
-              <h3>Processing and weighing</h3>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-dot" aria-hidden="true"></div>
-            <div>
-              <h3>Ready for dispatch</h3>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-dot" aria-hidden="true"></div>
-            <div>
-              <h3>Flight departed</h3>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-dot" aria-hidden="true"></div>
-            <div>
-              <h3>Arrived in Kigali</h3>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-dot" aria-hidden="true"></div>
-            <div>
-              <h3>Customs clearance</h3>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-dot" aria-hidden="true"></div>
-            <div>
-              <h3>Ready for collection</h3>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-dot" aria-hidden="true"></div>
-            <div>
-              <h3>Delivered</h3>
-            </div>
-          </div>
-        </div></div></div>
-      </div>
-      <div class="beat finale" id="pickup"><div class="finale-in">
-        <div class="beat-head">
-          <span class="beat-disc" aria-hidden="true">5</span>
-          <div>
-            <p class="beat-kicker">Step 5</p>
-            <h3>You collect it at Kabeza</h3>
-          </div>
-        </div>
-        <p class="beat-p">All QOMEZA cargo is collected at one place in Kigali.</p>
-        <div class="beat-pickup">
-      <div class="pin-wrap"><svg class="pin" id="pickupPin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.8a6.9 6.9 0 0 0-6.9 6.9c0 5 6.9 13.5 6.9 13.5s6.9-8.5 6.9-13.5A6.9 6.9 0 0 0 12 1.8zm0 9.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></div>
-      <p class="pickup-addr rv" style="--d:.08s">KK 229 A1 St, Gate 6, Kabeza, Kigali, Rwanda</p>
-      <p class="pickup-lines rv" style="--d:.14s">Open every day, 7:00 AM to 5:00 PM.<br>Please bring your national ID or passport when you collect.</p>
-      <div class="links">
-        <a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=KK+229+St+Kabeza+Kigali">Open in Maps</a>
-        <button type="button" class="copy-btn" id="copyAddr">Copy address</button>
-      </div>
-        </div>
-      </div>
-    </div></div>
-  </div>
-</section>
+  </section>
 
-<section class="tile" id="services">
-  <div class="tile-in">
-    <p class="kicker">What we do</p>
-    <h2 class="head rv">One service, done properly.</h2>
-    <p class="sub rv" style="--d:.08s">One service, done properly: your cargo from a supplier in China to your hands in Kigali.</p>
-    <div class="svc-grid">
-      <div class="svc rv">
-        <span class="tag">Main service</span>
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span><h3>Air freight</h3>
-        <p>Fast, reliable air cargo from Guangzhou to Kigali. The main way QOMEZA customers move goods, priced by final chargeable weight after weighing.</p>
-      </div>
-      <div class="svc rv">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg></span><h3>Sea freight</h3>
-        <p>For larger, heavier shipments where cost matters more than speed. Planned with you, with the same clear pricing and tracking.</p>
-      </div>
-      <div class="svc rv">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span><h3>Consolidation</h3>
-        <p>Buying from several suppliers? We receive all your boxes at our Guangzhou warehouse and combine them into one shipment.</p>
-      </div>
-      <div class="svc rv">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></span><h3>Customs and tax clarity</h3>
-        <p>VAT and duty are calculated openly under Rwanda's rules, so you know the full landed cost before your cargo flies. No surprises.</p>
-      </div>
-      <div class="svc rv">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><h3>Live tracking</h3>
-        <p>Follow your shipment in the QOMEZA app, from warehouse receiving in Guangzhou to arrival and pickup in Kigali.</p>
-      </div>
-      <div class="svc rv">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9.5L12 4l9 5.5V21"/><path d="M9 21v-6h6v6"/></svg></span><h3>Guangzhou warehouse receiving</h3>
-        <p>Your suppliers send goods to our Guangzhou warehouse. Every box is scanned, measured, and weighed on arrival, and matched to your order.</p>
-      </div>
-      <div class="svc rv">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7.5-6-7.5-11.3a7.5 7.5 0 1 1 15 0C19.5 15.5 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.6"/></svg></span><h3>Kigali pickup</h3>
-        <p>Collect your cargo yourself at the Kabeza Pickup Store in Kigali. Simple, secure, and always with ID.</p>
+  <section class="panel glass" id="how">
+    <div class="panel-head">
+      <p class="kicker">How it works</p>
+      <h2 class="head">Five steps. No surprises.</h2>
+    </div>
+    <div class="hrows">
+      <div class="hrow"><span class="hdisc" aria-hidden="true">1</span><div><h3>Create your shipment in the app</h3><p>Your supplier&#8217;s details and the goods you bought.</p></div></div>
+      <div class="hrow"><span class="hdisc" aria-hidden="true">2</span><div><h3>We receive, scan and weigh it in Guangzhou</h3><p>Scanned, measured and weighed on arrival. You never pay before this.</p></div></div>
+      <div class="hrow"><span class="hdisc" aria-hidden="true">3</span><div><h3>You pay in the app</h3><p>Pay by MTN MoMo or wallet once the real weight is known. No hidden costs.</p></div></div>
+      <div class="hrow"><span class="hdisc" aria-hidden="true">4</span><div><h3>It flies, and you follow every step</h3><p>Follow it in the app, from Guangzhou receiving to pickup in Kigali.</p></div></div>
+      <div class="hrow"><span class="hdisc" aria-hidden="true">5</span><div><h3>You collect it at Kabeza</h3><p>All QOMEZA cargo is collected at one place in Kigali.</p></div></div>
+    </div>
+    <div class="track" id="track" aria-label="Tracking steps">
+      <div class="track-line"><div class="track-fill" id="trackFill"></div></div>
+      <div class="track-dots">
+        <div class="tstep"><span class="tdot"><span class="tl below">Shipment registered</span></span></div>
+        <div class="tstep"><span class="tdot"><span class="tl above">Received at Guangzhou warehouse</span></span></div>
+        <div class="tstep"><span class="tdot"><span class="tl below">Processing and weighing</span></span></div>
+        <div class="tstep"><span class="tdot"><span class="tl above">Ready for dispatch</span></span></div>
+        <div class="tstep"><span class="tdot"><span class="tl below">Flight departed</span></span></div>
+        <div class="tstep"><span class="tdot"><span class="tl above">Arrived in Kigali</span></span></div>
+        <div class="tstep"><span class="tdot"><span class="tl below">Customs clearance</span></span></div>
+        <div class="tstep"><span class="tdot"><span class="tl above">Ready for collection</span></span></div>
+        <div class="tstep"><span class="tdot"><span class="tl below">Delivered</span></span></div>
       </div>
     </div>
-  </div>
-</section>
+    <p class="mini-label">What we do</p>
+    <div class="svc-chips"><span class="svc-chip">Air freight</span><span class="svc-chip">Sea freight</span><span class="svc-chip">Consolidation</span><span class="svc-chip">Customs clearance</span><span class="svc-chip">Warehousing</span><span class="svc-chip">Kigali pickup</span></div>
+  </section>
 
-<section class="tile alt" id="contact">
-  <div class="tile-in">
-    <p class="kicker">Contact</p>
-    <h2 class="head rv">Talk to us.</h2>
-    <p class="sub rv" style="--d:.08s">Questions about a shipment, or shipping with QOMEZA for the first time?</p>
-    <p class="about-p rv" style="--d:.12s" id="about">KOMEZA LINE LTD is a Rwanda-registered logistics company moving goods from China to Rwanda for Rwandan traders. Our customers buy from suppliers across China; we receive their cargo in Guangzhou, fly it to Kigali, and hand it over at our Kabeza pickup store. Our founding promise is simple: <strong>clear prices, honest taxes, tracked cargo, and no hidden costs.</strong> You see the final price before you pay, you pay after your cargo is weighed, and you can follow every step in between.</p>
-    <div class="links rv" style="--d:.18s">
-      <a class="lnk" href="https://wa.me/250784880996">WhatsApp +250 784 880 996</a>
+  <section class="panel glass finale-panel" id="pickup">
+    <div class="pin-wrap"><svg class="pin" id="pickupPin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.8a6.9 6.9 0 0 0-6.9 6.9c0 5 6.9 13.5 6.9 13.5s6.9-8.5 6.9-13.5A6.9 6.9 0 0 0 12 1.8zm0 9.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></div>
+    <p class="kicker" style="margin-top:14px">Pickup</p>
+    <p class="pickup-addr">Kabeza Pickup Store</p>
+    <p class="pickup-sub">KK 229 A1 St, Gate 6, Kigali</p>
+    <p class="pickup-lines">Open every day, 7:00 AM to 5:00 PM.<br>Please bring your national ID or passport when you collect.</p>
+    <div class="links">
+      <a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=KK+229+St+Kabeza+Kigali">Open in Maps</a>
+      <button type="button" class="copy-btn" id="copyAddr">Copy address</button>
+    </div>
+    <div class="contact-row" id="contact">
+      <a class="wa-btn" href="https://wa.me/250784880996">WhatsApp +250 784 880 996</a>
       <a class="lnk" href="mailto:hello@komezaline.com">hello@komezaline.com</a>
-      <a class="lnk" href="mailto:support@komezaline.com">support@komezaline.com</a>
+      <a class="lnk" href="tel:+250784880996">+250 784 880 996</a>
     </div>
-  </div>
-</section>
-</main>
+  </section>
 
-<footer>
-  <div class="foot-in">
-    <div class="foot-top">
-      <span class="logo-pill small"><svg class="logo" viewBox="1152.832031 734.273438 577.6875 144.21093699999994" role="img" aria-label="QOMEZA" xmlns="http://www.w3.org/2000/svg"><g fill-rule="nonzero"><path fill="#140033" d="M 1406.097656 809.21875 L 1387.191406 760.503906 L 1357.515625 760.503906 L 1357.515625 851.632812 L 1380.363281 851.632812 L 1380.363281 796.746094 L 1397.960938 842.046875 L 1414.371094 842.046875 L 1431.96875 796.746094 L 1431.96875 851.632812 L 1454.816406 851.632812 L 1454.816406 760.503906 L 1425.140625 760.503906 Z M 1406.097656 809.21875 "/><path fill="#140033" d="M 1468.207031 851.632812 L 1540.691406 851.632812 L 1540.691406 828.785156 L 1491.054688 828.785156 L 1491.054688 817.492188 L 1491.109375 817.492188 L 1491.109375 794.644531 L 1491.054688 794.644531 L 1491.054688 783.222656 L 1540.691406 783.222656 L 1540.691406 760.503906 L 1468.207031 760.503906 Z M 1468.207031 851.632812 "/><path fill="#140033" d="M 1535.304688 794.644531 L 1499.808594 794.644531 L 1499.808594 817.492188 L 1535.304688 817.492188 Z M 1535.304688 794.644531 "/><path fill="#140033" d="M 1668.453125 813.816406 L 1677.117188 790.839844 L 1685.785156 813.816406 Z M 1690.378906 760.503906 L 1663.855469 760.503906 L 1629.714844 851.632812 L 1654.269531 851.632812 L 1659.914062 836.664062 L 1694.320312 836.664062 L 1699.964844 851.632812 L 1724.519531 851.632812 Z M 1690.378906 760.503906 "/><path fill="#00FFFF" d="M 1626.285156 760.808594 L 1626.285156 760.453125 L 1625.875 760.453125 Z M 1626.285156 760.808594 "/><path fill="#00FFFF" d="M 1626.285156 785.234375 L 1626.285156 784.875 L 1625.875 785.234375 Z M 1626.285156 785.234375 "/><path fill="#366DD8" d="M 1625.875 760.453125 L 1609.730469 746.390625 L 1570.558594 740.273438 L 1592.882812 760.453125 L 1549.25 760.453125 L 1549.25 785.234375 L 1592.882812 785.234375 L 1570.558594 805.410156 L 1609.730469 799.296875 L 1625.875 785.234375 L 1626.285156 784.875 L 1626.285156 760.808594 Z M 1625.875 760.453125 "/><path fill="#00FFFF" d="M 1548.957031 827.527344 L 1548.957031 827.660156 L 1549.109375 827.527344 Z M 1548.957031 827.527344 "/><path fill="#00FFFF" d="M 1548.957031 852.082031 L 1549.109375 852.082031 L 1548.957031 851.949219 Z M 1548.957031 852.082031 "/><path fill="#366DD8" d="M 1582.113281 827.527344 L 1604.683594 807.125 L 1565.511719 813.242188 L 1549.109375 827.527344 L 1548.957031 827.660156 L 1548.957031 851.949219 L 1549.109375 852.082031 L 1565.511719 866.371094 L 1604.683594 872.484375 L 1582.113281 852.082031 L 1625.992188 852.082031 L 1625.992188 827.527344 Z M 1582.113281 827.527344 "/><path fill="#140033" d="M 1219.941406 785.800781 C 1220.355469 786.148438 1220.753906 786.519531 1221.144531 786.894531 C 1220.957031 786.710938 1220.785156 786.511719 1220.589844 786.335938 C 1220.382812 786.144531 1220.15625 785.980469 1219.941406 785.800781 "/><path fill="#140033" d="M 1206.128906 829.6875 C 1192.398438 829.6875 1181.261719 818.554688 1181.261719 804.824219 C 1181.261719 791.089844 1192.398438 779.957031 1206.128906 779.957031 C 1210.011719 779.957031 1213.671875 780.871094 1216.949219 782.460938 C 1217.097656 782.53125 1217.246094 782.601562 1217.394531 782.671875 C 1217.78125 782.871094 1218.160156 783.078125 1218.535156 783.292969 C 1218.945312 783.527344 1219.347656 783.773438 1219.746094 784.03125 C 1219.929688 784.152344 1220.113281 784.273438 1220.292969 784.398438 C 1220.785156 784.738281 1221.265625 785.097656 1221.734375 785.472656 C 1221.867188 785.582031 1222 785.691406 1222.128906 785.800781 C 1222.34375 785.984375 1222.570312 786.144531 1222.78125 786.335938 C 1222.972656 786.511719 1223.144531 786.710938 1223.332031 786.894531 C 1223.613281 787.160156 1223.878906 787.4375 1224.148438 787.71875 C 1224.277344 787.863281 1224.410156 788.003906 1224.539062 788.148438 C 1228.539062 792.5625 1230.996094 798.398438 1230.996094 804.824219 C 1230.996094 818.554688 1219.863281 829.6875 1206.128906 829.6875 M 1238.863281 769.199219 C 1234.445312 765.261719 1229.386719 762.304688 1223.699219 760.335938 C 1218.007812 758.367188 1212.1875 757.382812 1206.234375 757.382812 C 1200.367188 757.382812 1194.589844 758.367188 1188.902344 760.335938 C 1183.210938 762.304688 1178.132812 765.261719 1173.667969 769.199219 C 1169.207031 773.140625 1165.613281 778.085938 1162.902344 784.039062 C 1160.1875 789.992188 1158.832031 796.90625 1158.832031 804.785156 C 1158.832031 812.664062 1160.1875 819.558594 1162.902344 825.464844 C 1165.613281 831.375 1169.207031 836.320312 1173.667969 840.304688 C 1178.132812 844.289062 1183.210938 847.261719 1188.902344 849.234375 C 1194.589844 851.203125 1200.367188 852.1875 1206.234375 852.1875 C 1210.609375 852.1875 1215.117188 851.574219 1219.757812 850.347656 L 1226.847656 862.691406 L 1243.394531 853.105469 L 1236.960938 841.945312 C 1241.949219 838.003906 1245.976562 832.949219 1249.042969 826.78125 C 1252.101562 820.609375 1253.636719 813.277344 1253.636719 804.785156 C 1253.636719 796.90625 1252.277344 789.992188 1249.566406 784.039062 C 1246.851562 778.085938 1243.285156 773.140625 1238.863281 769.199219 "/><path fill="#140033" d="M 1337.519531 769.199219 C 1333.097656 765.261719 1328.042969 762.308594 1322.355469 760.335938 C 1316.664062 758.367188 1310.84375 757.382812 1304.890625 757.382812 C 1299.023438 757.382812 1293.246094 758.367188 1287.558594 760.335938 C 1281.867188 762.308594 1276.789062 765.261719 1272.324219 769.199219 C 1267.863281 773.140625 1264.269531 778.085938 1261.558594 784.035156 C 1258.84375 789.992188 1257.488281 796.90625 1257.488281 804.785156 C 1257.488281 812.664062 1258.84375 819.558594 1261.558594 825.464844 C 1264.269531 831.375 1267.863281 836.320312 1272.324219 840.304688 C 1276.789062 844.285156 1281.867188 847.261719 1287.558594 849.234375 C 1293.246094 851.203125 1299.023438 852.1875 1304.890625 852.1875 C 1310.84375 852.1875 1316.664062 851.203125 1322.355469 849.234375 C 1328.042969 847.261719 1333.097656 844.285156 1337.519531 840.304688 C 1341.941406 836.320312 1345.507812 831.375 1348.222656 825.464844 C 1350.933594 819.558594 1352.292969 812.664062 1352.292969 804.785156 C 1352.292969 796.90625 1350.933594 789.992188 1348.222656 784.035156 C 1345.507812 778.085938 1341.941406 773.140625 1337.519531 769.199219 "/><path fill="#FFFFFF" d="M 1267.871094 819.746094 L 1267.871094 794.472656 L 1274.667969 794.472656 L 1274.667969 813.730469 L 1284.707031 813.730469 L 1284.707031 819.746094 Z M 1267.871094 819.746094 "/><path fill="#FFFFFF" d="M 1287.34375 794.472656 L 1294.210938 794.472656 L 1294.210938 819.746094 L 1287.34375 819.746094 Z M 1287.34375 794.472656 "/><path fill="#FFFFFF" d="M 1313.46875 794.472656 L 1320.234375 794.472656 L 1320.234375 819.746094 L 1313.222656 819.746094 L 1304.925781 805.898438 L 1304.855469 805.898438 L 1304.855469 819.746094 L 1298.128906 819.746094 L 1298.128906 794.472656 L 1304.925781 794.472656 L 1313.363281 808.710938 L 1313.46875 808.710938 Z M 1313.46875 794.472656 "/><path fill="#FFFFFF" d="M 1323.972656 819.746094 L 1323.972656 794.472656 L 1340.773438 794.472656 L 1340.773438 800.488281 L 1330.519531 800.488281 L 1330.519531 804.296875 L 1338.53125 804.296875 L 1338.53125 810.171875 L 1330.519531 810.171875 L 1330.519531 813.730469 L 1341.519531 813.730469 L 1341.519531 819.746094 Z M 1323.972656 819.746094 "/></g></svg></span>
-      <div class="foot-cols">
-        <div>
-          <h4>Services</h4>
-          <a href="#services">Air freight</a>
-          <a href="#services">Sea freight</a>
-          <a href="#services">Consolidation</a>
-          <a href="#services">Live tracking</a>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <a href="#about">About</a>
-          <a href="#pickup">Pickup</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <div>
-          <h4>Legal</h4>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Service</a>
-        </div>
-      </div>
-    </div>
-    <p class="foot-legal">KOMEZA LINE LTD &#183; Registered in Rwanda<br>Kabeza Pickup Store, KK 229 A1 St, Gate 6, Kabeza, Kigali, Rwanda<br>Copyright &#169; 2026 KOMEZA LINE LTD</p>
-  </div>
-</footer>
+  <footer class="glass foot-bar">
+    <span class="logo-pill small"><svg class="logo" viewBox="1152.832031 734.273438 577.6875 144.21093699999994" role="img" aria-label="QOMEZA" xmlns="http://www.w3.org/2000/svg"><g fill-rule="nonzero"><path fill="#140033" d="M 1406.097656 809.21875 L 1387.191406 760.503906 L 1357.515625 760.503906 L 1357.515625 851.632812 L 1380.363281 851.632812 L 1380.363281 796.746094 L 1397.960938 842.046875 L 1414.371094 842.046875 L 1431.96875 796.746094 L 1431.96875 851.632812 L 1454.816406 851.632812 L 1454.816406 760.503906 L 1425.140625 760.503906 Z M 1406.097656 809.21875 "/><path fill="#140033" d="M 1468.207031 851.632812 L 1540.691406 851.632812 L 1540.691406 828.785156 L 1491.054688 828.785156 L 1491.054688 817.492188 L 1491.109375 817.492188 L 1491.109375 794.644531 L 1491.054688 794.644531 L 1491.054688 783.222656 L 1540.691406 783.222656 L 1540.691406 760.503906 L 1468.207031 760.503906 Z M 1468.207031 851.632812 "/><path fill="#140033" d="M 1535.304688 794.644531 L 1499.808594 794.644531 L 1499.808594 817.492188 L 1535.304688 817.492188 Z M 1535.304688 794.644531 "/><path fill="#140033" d="M 1668.453125 813.816406 L 1677.117188 790.839844 L 1685.785156 813.816406 Z M 1690.378906 760.503906 L 1663.855469 760.503906 L 1629.714844 851.632812 L 1654.269531 851.632812 L 1659.914062 836.664062 L 1694.320312 836.664062 L 1699.964844 851.632812 L 1724.519531 851.632812 Z M 1690.378906 760.503906 "/><path fill="#00FFFF" d="M 1626.285156 760.808594 L 1626.285156 760.453125 L 1625.875 760.453125 Z M 1626.285156 760.808594 "/><path fill="#00FFFF" d="M 1626.285156 785.234375 L 1626.285156 784.875 L 1625.875 785.234375 Z M 1626.285156 785.234375 "/><path fill="#366DD8" d="M 1625.875 760.453125 L 1609.730469 746.390625 L 1570.558594 740.273438 L 1592.882812 760.453125 L 1549.25 760.453125 L 1549.25 785.234375 L 1592.882812 785.234375 L 1570.558594 805.410156 L 1609.730469 799.296875 L 1625.875 785.234375 L 1626.285156 784.875 L 1626.285156 760.808594 Z M 1625.875 760.453125 "/><path fill="#00FFFF" d="M 1548.957031 827.527344 L 1548.957031 827.660156 L 1549.109375 827.527344 Z M 1548.957031 827.527344 "/><path fill="#00FFFF" d="M 1548.957031 852.082031 L 1549.109375 852.082031 L 1548.957031 851.949219 Z M 1548.957031 852.082031 "/><path fill="#366DD8" d="M 1582.113281 827.527344 L 1604.683594 807.125 L 1565.511719 813.242188 L 1549.109375 827.527344 L 1548.957031 827.660156 L 1548.957031 851.949219 L 1549.109375 852.082031 L 1565.511719 866.371094 L 1604.683594 872.484375 L 1582.113281 852.082031 L 1625.992188 852.082031 L 1625.992188 827.527344 Z M 1582.113281 827.527344 "/><path fill="#140033" d="M 1219.941406 785.800781 C 1220.355469 786.148438 1220.753906 786.519531 1221.144531 786.894531 C 1220.957031 786.710938 1220.785156 786.511719 1220.589844 786.335938 C 1220.382812 786.144531 1220.15625 785.980469 1219.941406 785.800781 "/><path fill="#140033" d="M 1206.128906 829.6875 C 1192.398438 829.6875 1181.261719 818.554688 1181.261719 804.824219 C 1181.261719 791.089844 1192.398438 779.957031 1206.128906 779.957031 C 1210.011719 779.957031 1213.671875 780.871094 1216.949219 782.460938 C 1217.097656 782.53125 1217.246094 782.601562 1217.394531 782.671875 C 1217.78125 782.871094 1218.160156 783.078125 1218.535156 783.292969 C 1218.945312 783.527344 1219.347656 783.773438 1219.746094 784.03125 C 1219.929688 784.152344 1220.113281 784.273438 1220.292969 784.398438 C 1220.785156 784.738281 1221.265625 785.097656 1221.734375 785.472656 C 1221.867188 785.582031 1222 785.691406 1222.128906 785.800781 C 1222.34375 785.984375 1222.570312 786.144531 1222.78125 786.335938 C 1222.972656 786.511719 1223.144531 786.710938 1223.332031 786.894531 C 1223.613281 787.160156 1223.878906 787.4375 1224.148438 787.71875 C 1224.277344 787.863281 1224.410156 788.003906 1224.539062 788.148438 C 1228.539062 792.5625 1230.996094 798.398438 1230.996094 804.824219 C 1230.996094 818.554688 1219.863281 829.6875 1206.128906 829.6875 M 1238.863281 769.199219 C 1234.445312 765.261719 1229.386719 762.304688 1223.699219 760.335938 C 1218.007812 758.367188 1212.1875 757.382812 1206.234375 757.382812 C 1200.367188 757.382812 1194.589844 758.367188 1188.902344 760.335938 C 1183.210938 762.304688 1178.132812 765.261719 1173.667969 769.199219 C 1169.207031 773.140625 1165.613281 778.085938 1162.902344 784.039062 C 1160.1875 789.992188 1158.832031 796.90625 1158.832031 804.785156 C 1158.832031 812.664062 1160.1875 819.558594 1162.902344 825.464844 C 1165.613281 831.375 1169.207031 836.320312 1173.667969 840.304688 C 1178.132812 844.289062 1183.210938 847.261719 1188.902344 849.234375 C 1194.589844 851.203125 1200.367188 852.1875 1206.234375 852.1875 C 1210.609375 852.1875 1215.117188 851.574219 1219.757812 850.347656 L 1226.847656 862.691406 L 1243.394531 853.105469 L 1236.960938 841.945312 C 1241.949219 838.003906 1245.976562 832.949219 1249.042969 826.78125 C 1252.101562 820.609375 1253.636719 813.277344 1253.636719 804.785156 C 1253.636719 796.90625 1252.277344 789.992188 1249.566406 784.039062 C 1246.851562 778.085938 1243.285156 773.140625 1238.863281 769.199219 "/><path fill="#140033" d="M 1337.519531 769.199219 C 1333.097656 765.261719 1328.042969 762.308594 1322.355469 760.335938 C 1316.664062 758.367188 1310.84375 757.382812 1304.890625 757.382812 C 1299.023438 757.382812 1293.246094 758.367188 1287.558594 760.335938 C 1281.867188 762.308594 1276.789062 765.261719 1272.324219 769.199219 C 1267.863281 773.140625 1264.269531 778.085938 1261.558594 784.035156 C 1258.84375 789.992188 1257.488281 796.90625 1257.488281 804.785156 C 1257.488281 812.664062 1258.84375 819.558594 1261.558594 825.464844 C 1264.269531 831.375 1267.863281 836.320312 1272.324219 840.304688 C 1276.789062 844.285156 1281.867188 847.261719 1287.558594 849.234375 C 1293.246094 851.203125 1299.023438 852.1875 1304.890625 852.1875 C 1310.84375 852.1875 1316.664062 851.203125 1322.355469 849.234375 C 1328.042969 847.261719 1333.097656 844.285156 1337.519531 840.304688 C 1341.941406 836.320312 1345.507812 831.375 1348.222656 825.464844 C 1350.933594 819.558594 1352.292969 812.664062 1352.292969 804.785156 C 1352.292969 796.90625 1350.933594 789.992188 1348.222656 784.035156 C 1345.507812 778.085938 1341.941406 773.140625 1337.519531 769.199219 "/><path fill="#FFFFFF" d="M 1267.871094 819.746094 L 1267.871094 794.472656 L 1274.667969 794.472656 L 1274.667969 813.730469 L 1284.707031 813.730469 L 1284.707031 819.746094 Z M 1267.871094 819.746094 "/><path fill="#FFFFFF" d="M 1287.34375 794.472656 L 1294.210938 794.472656 L 1294.210938 819.746094 L 1287.34375 819.746094 Z M 1287.34375 794.472656 "/><path fill="#FFFFFF" d="M 1313.46875 794.472656 L 1320.234375 794.472656 L 1320.234375 819.746094 L 1313.222656 819.746094 L 1304.925781 805.898438 L 1304.855469 805.898438 L 1304.855469 819.746094 L 1298.128906 819.746094 L 1298.128906 794.472656 L 1304.925781 794.472656 L 1313.363281 808.710938 L 1313.46875 808.710938 Z M 1313.46875 794.472656 "/><path fill="#FFFFFF" d="M 1323.972656 819.746094 L 1323.972656 794.472656 L 1340.773438 794.472656 L 1340.773438 800.488281 L 1330.519531 800.488281 L 1330.519531 804.296875 L 1338.53125 804.296875 L 1338.53125 810.171875 L 1330.519531 810.171875 L 1330.519531 813.730469 L 1341.519531 813.730469 L 1341.519531 819.746094 Z M 1323.972656 819.746094 "/></g></svg></span>
+    <p class="foot-note">KOMEZA LINE LTD &#183; Registered in Rwanda &#183; Copyright &#169; 2026</p>
+    <span class="foot-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></span>
+  </footer>
+</div>
+</main>
 
 <script>
 /* Next flight countdown.
@@ -934,10 +723,10 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
   render();
 })();
 
-/* Site dynamics: scroll reveals, the hero route arc and plane, the
-   scroll progress bar, the journey line, the service spotlight, the
-   pickup pin and the copy address button. Motion is transform and
-   opacity only, and with no JS or reduced motion the page is fully
+/* Site dynamics: scroll reveals, the hero route arc and plane,
+   the scroll progress bar, the tracking light-up, the pickup pin
+   and the copy address button. Motion is transform and opacity
+   only, and with no JS or reduced motion the page is fully
    visible and static. */
 (function () {
   var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -956,12 +745,11 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
     rvEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* Hero route arc: the plane is glued to the scroll. Progress p
-     runs over the arc band's own trip to the top of the screen:
-     at p = 0 the plane sits at Guangzhou and only the faint track
-     shows, and it reaches Kigali while the band is still in view,
-     before the visitor scrolls past it. updateArc runs inside the
-     shared scroll handler below, and positions are read on every
+  /* Hero route arc: the plane is glued to the scroll and
+     completes its flight inside the first scroll, across the
+     hero's own scroll range. At p = 0 the plane sits at
+     Guangzhou and only the faint track shows; at p = 1 it lands
+     in Kigali and the ring pulses. Positions are read on every
      call so resizes stay correct. With reduced motion the final
      state is shown, static. */
   var arc = document.getElementById('routeArc');
@@ -982,9 +770,8 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
       if (L) placePlane(L, 1);
     } else {
       updateArc = function () {
-        var docTop = arc.getBoundingClientRect().top + window.scrollY;
-        var denom = docTop + arc.offsetHeight - window.innerHeight * 0.3;
-        var p = denom > 40 ? Math.min(1, Math.max(0, window.scrollY / denom)) : 1;
+        var range = window.innerHeight * 0.85;
+        var p = range > 40 ? Math.min(1, Math.max(0, window.scrollY / range)) : 1;
         arcPath.style.strokeDashoffset = String(1 - p);
         placePlane(p * L, 1);
         arc.classList.toggle('arrived', p >= 0.999);
@@ -992,65 +779,49 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
     }
   }
 
-  /* Chapter headlines: split into masked words and reveal them
-     rising when the headline scrolls into view, the same pattern
-     as the hero headline. Without JS or with reduced motion the
-     headlines stay plain text. */
-  var chHeads = document.querySelectorAll('.beat-head h3');
-  if (!RM && hasIO && chHeads.length) {
-    chHeads.forEach(function (h) {
-      var label = h.textContent.trim();
-      var words = label.split(/\s+/);
-      h.setAttribute('aria-label', label);
-      h.innerHTML = words.map(function (w, i) {
-        return '<span class="cw" aria-hidden="true"><span class="cwi" style="--i:' + i + '">' + w + '</span></span>';
-      }).join(' ');
-    });
-    var chIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); chIO.unobserve(e.target); }
-      });
-    }, { threshold: 0.35 });
-    chHeads.forEach(function (h) { chIO.observe(h); });
+  /* Tracking, told slim: when the tracking line scrolls into
+     view, the nine dots light in order, Shipment registered
+     first and Delivered last, and the fill follows them. With
+     no IntersectionObserver every dot lights at once; with
+     reduced motion the CSS default state is already fully
+     lit, so nothing runs. */
+  var track = document.getElementById('track');
+  var tdots = track ? track.querySelectorAll('.tdot') : [];
+  var tfill = document.getElementById('trackFill');
+  if (track && tdots.length) {
+    if (!hasIO) {
+      tdots.forEach(function (d) { d.classList.add('on'); });
+      if (tfill) tfill.style.width = '100%';
+    } else if (!RM) {
+      if (tfill) tfill.style.width = '0%';
+      var lit = false;
+      var tio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !lit) {
+            lit = true;
+            tio.unobserve(track);
+            tdots.forEach(function (d, i) {
+              setTimeout(function () {
+                d.classList.add('on');
+                if (tfill) tfill.style.width = (tdots.length > 1 ? (i / (tdots.length - 1)) * 100 : 100) + '%';
+              }, 200 + i * 280);
+            });
+          }
+        });
+      }, { threshold: 0.4 });
+      tio.observe(track);
+    }
   }
 
-  /* Scroll progress bar, the journey line and the hero plane
-     share one rAF-throttled scroll handler */
+  /* Scroll progress bar and the hero plane share one
+     rAF-throttled scroll handler */
   var bar = document.getElementById('scrollProgress');
-  var journey = document.querySelector('.journey');
-  var steps = journey ? journey.querySelectorAll('.step') : [];
-  var scene = document.getElementById('trackScene');
-  var sceneMQ = window.matchMedia ? window.matchMedia('(min-width: 861px) and (min-height: 700px)') : { matches: false };
   var ticking = false;
   function updateScroll() {
     ticking = false;
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
-    if (journey && !RM) {
-      var p;
-      if (scene && sceneMQ.matches) {
-        /* Sticky scene: progress is how far the visitor has
-           scrolled through the scene's extra room, so the nine
-           steps light one by one and Delivered lights only at
-           the end of the scene. */
-        var sr = scene.getBoundingClientRect();
-        var room = scene.offsetHeight - window.innerHeight;
-        p = room > 0 ? Math.min(1, Math.max(0, -sr.top / room)) : 1;
-      } else {
-        var r = journey.getBoundingClientRect();
-        var denom = r.height - 34;
-        p = denom > 0 ? (window.innerHeight * 0.62 - r.top - 17) / denom : 1;
-        p = Math.min(1, Math.max(0, p));
-      }
-      journey.style.setProperty('--p', p.toFixed(4));
-      var denomOff = journey.offsetHeight - 34;
-      if (denomOff > 0) {
-        steps.forEach(function (st) {
-          st.classList.toggle('on', p >= (st.offsetTop / denomOff) - 0.02);
-        });
-      }
-    }
     if (updateArc) updateArc();
   }
   function onScroll() {
@@ -1058,10 +829,6 @@ function fmtRate(r) { return '$' + r.toFixed(2); }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  if (RM && journey) {
-    journey.style.setProperty('--p', 1);
-    steps.forEach(function (st) { st.classList.add('on'); });
-  }
   updateScroll();
 
   /* Pickup pin: bounces twice when it first scrolls into view */
