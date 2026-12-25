@@ -28,6 +28,11 @@
   --nav-bg:rgba(20,0,51,.72);
   --nav-link:#E9E4FF;
   --glow:rgba(0,255,255,.10);
+  --logo-ink:#FFFFFF;
+  --logo-z-top:#00FFFF;
+  --logo-z-bot:#FFFFFF;
+  --logo-z-bot-sliver:#FFFFFF;
+  --logo-line:#140033;
 }
 @media (prefers-color-scheme: light){
   :root{
@@ -46,6 +51,11 @@
     --nav-bg:rgba(244,241,254,.82);
     --nav-link:#55497E;
     --glow:rgba(54,109,216,.12);
+    --logo-ink:#140033;
+    --logo-z-top:#366DD8;
+    --logo-z-bot:#366DD8;
+    --logo-z-bot-sliver:#00FFFF;
+    --logo-line:#FFFFFF;
   }
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -57,9 +67,14 @@ section{scroll-margin-top:64px}
 /* Slim glass nav */
 .nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border-bottom:1px solid var(--line)}
 .nav-in{max-width:1024px;margin:0 auto;padding:0 22px;height:48px;display:flex;align-items:center;gap:28px}
-.logo-pill{background:#FFFFFF;border-radius:9px;padding:4px 10px;display:inline-flex;align-items:center;flex:none}
+.logo-pill{background:transparent;border-radius:9px;padding:4px 10px 4px 0;display:inline-flex;align-items:center;flex:none}
 .logo-pill svg{height:19px;width:auto;display:block}
 .logo-pill.small svg{height:22px}
+.logo-pill svg path:nth-of-type(1),.logo-pill svg path:nth-of-type(2),.logo-pill svg path:nth-of-type(3),.logo-pill svg path:nth-of-type(4),.logo-pill svg path:nth-of-type(11),.logo-pill svg path:nth-of-type(12),.logo-pill svg path:nth-of-type(13){fill:var(--logo-ink)}
+.logo-pill svg path:nth-of-type(7){fill:var(--logo-z-top)}
+.logo-pill svg path:nth-of-type(8),.logo-pill svg path:nth-of-type(9){fill:var(--logo-z-bot-sliver)}
+.logo-pill svg path:nth-of-type(10){fill:var(--logo-z-bot)}
+.logo-pill svg path:nth-of-type(14),.logo-pill svg path:nth-of-type(15),.logo-pill svg path:nth-of-type(16),.logo-pill svg path:nth-of-type(17){fill:var(--logo-line)}
 .nav nav{display:flex;gap:26px;margin-left:6px}
 .nav nav a{color:var(--nav-link);font-size:12.5px;font-weight:600}
 .nav nav a:hover{color:var(--ink)}
@@ -303,7 +318,6 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:42px 0 48px
       <a href="#pickup">Pickup</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="nav-cta" href="https://wa.me/250784880996">Chat on WhatsApp</a>
   </div>
 </header>
 
